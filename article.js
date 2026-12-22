@@ -1,0 +1,14 @@
+(function(){
+"use strict";
+const item=window.HIMA_DATA?.items?.find(i=>i.id===document.body.dataset.articleId),status=document.querySelector("#article-state"),cta=document.querySelector("#article-cta");
+function jstDay(now){return new Intl.DateTimeFormat("sv-SE",{timeZone:"Asia/Tokyo",year:"numeric",month:"2-digit",day:"2-digit"}).format(now);}
+function update(now=new Date()){
+ if(!item||!status)return;
+ if(item.retired||(item.endsAt&&Date.parse(item.endsAt)<=now)){status.textContent="無料期間終了・掲載終了";if(cta)cta.hidden=true;return;}
+ if(item.startsAt&&Date.parse(item.startsAt)>now){status.textContent="無料開始前";return;}
+ const age=Date.parse(jstDay(now))-Date.parse(item.checked);
+ if(!Number.isFinite(age)||age<0||age>14*86400000){status.textContent="無料条件の再確認待ち";if(cta)cta.hidden=true;return;}
+ status.textContent="確認時点で無料";
+}
+update();setInterval(update,60000);
+})();

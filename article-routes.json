@@ -1,0 +1,20 @@
+{
+  "fanfare": "articles/fanfare/",
+  "dream": "articles/dream/",
+  "island": "articles/island/",
+  "city": "articles/city/",
+  "railway": "articles/railway/",
+  "dauguma": "articles/dauguma/",
+  "tver": "articles/tver/",
+  "kingdom": "articles/kingdom/",
+  "mahjong": "articles/mahjong/",
+  "pacman": "articles/pacman/",
+  "museum-online": "articles/museum-online/",
+  "kyoto-gosho": "articles/kyoto-gosho/",
+  "sapporo": "articles/sapporo/",
+  "nagoya": "articles/nagoya/",
+  "garian": "articles/garian/",
+  "dagwon": "articles/dagwon/",
+  "kaosample": "articles/kaosample/",
+  "restaurant": "articles/restaurant/"
+}

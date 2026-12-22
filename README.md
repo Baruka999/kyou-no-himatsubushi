@@ -7,3 +7,9 @@
 - 2026-12-22〜28の初期候補を設定。更新されなければ保存候補から日替わり表示し、その旨を表示。現在の配信状況を確認していない候補を「新着」とは表示しない。
 - GitHub Pages: 新規パブリックリポジトリにファイルを追加し、Settings → Pages → Deploy from a branch → main / (root) を選択。
 - 広告・計測・API・DB・アカウント登録機能なし。実際の毎日の情報更新は公開後に別途設定する。
+
+## v2
+一番上の提案は1件のまま、別の提案ボタン、期限付きの枠、地域選択、必要なときだけ開くジャンル一覧、近日予定を追加。青空文庫は本文直リンク。14日以上確認していない項目は新着・現在無料の候補から除外。編集基準は EDITORIAL.md、テストは `node --test tests/site.test.cjs` 。
+
+## v3: URL・SEOの一元管理
+`config/site.json` を公開URL設定の唯一の編集箇所とし、`node scripts/build.cjs` でトップと固定記事ページ、canonical・OG URL・sitemap・robots・404を生成します。日々のデータ更新後も生成が必要です。`articles/<ID>/` の相対パスを保持し、ドメイン変更は設定だけで生成し直せます。詳細は DOMAIN-MIGRATION.md。

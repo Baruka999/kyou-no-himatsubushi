@@ -1,23 +1,140 @@
 (function(){
 "use strict";
-const d=window.HIMA_DATA, $=s=>document.querySelector(s);
-function dateKey(now){return new Intl.DateTimeFormat("sv-SE",{timeZone:"Asia/Tokyo",year:"numeric",month:"2-digit",day:"2-digit"}).format(now)}
-function active(v,now){return (!v.startsAt||new Date(v.startsAt)<=now)&&(!v.endsAt||new Date(v.endsAt)>now)&&/^https:\/\//.test(v.url)}
-function add(parent,tag,value,cls){const e=document.createElement(tag);e.textContent=value;if(cls)e.className=cls;parent.append(e);return e;}
-function tags(v){return [v.category,"0円","約"+v.minutes+"分"];}
-function render(now=new Date()){
- const key=dateKey(now), pool=d.items.filter(v=>active(v,now)), preferred=pool.find(v=>v.id===d.schedule[key]), fallback=pool.filter(v=>!v.endsAt), day=Math.floor(Date.parse(key+"T00:00:00Z")/86400000), hero=preferred||fallback[((day%fallback.length)+fallback.length)%fallback.length]||pool[0];
- $("#today").dateTime=key;$("#today").textContent=new Intl.DateTimeFormat("ja-JP",{month:"long",day:"numeric",weekday:"long",timeZone:"Asia/Tokyo"}).format(now);
- $("#updated").textContent="初回確認："+d.checked.replaceAll("-","/")+" ｜ "+(preferred?"今日の日替わり候補":"保存済み候補から提案（新規確認待ち）");
- if(!hero){$("#hero-title").textContent="確認済みの候補がありません";$("#hero-link").hidden=true;return;}
- $("#hero-tags").replaceChildren();tags(hero).forEach(t=>add($("#hero-tags"),"span",t,"tag"));
- $("#hero-title").textContent=hero.title;$("#hero-desc").textContent=hero.description;
- $("#hero-conditions").textContent=hero.conditions;$("#hero-symbol").textContent=hero.symbol;$("#hero-link").href=hero.url;$("#hero-link").textContent="公式サイトで楽しむ ↗";$("#hero-source").textContent="出典："+hero.source+"｜確認："+hero.checked.replaceAll("-","/");
- const remaining=pool.filter(v=>v.id!==hero.id), used=new Set([hero.id]);
- const slots=[["5分だけ暇な人へ",v=>v.minutes<=10],["30分以上暇な人へ",v=>v.minutes>=30&&!v.category.startsWith("お出かけ")],["外出したい人へ",v=>v.category.startsWith("お出かけ")]];
- $("#alternatives").replaceChildren();
- for(const [name,pred] of slots){let v=remaining.find(v=>!used.has(v.id)&&pred(v));if(!v)continue;used.add(v.id);const c=document.createElement("article");c.className="mini";add(c,"span",name,"slot");add(c,"span",v.symbol,"icon").setAttribute("aria-hidden","true");add(c,"h3",v.title);add(c,"p",v.conditions);add(c,"p","約"+v.minutes+"分｜"+v.source);const a=add(c,"a","公式サイトへ ↗");a.href=v.url;$("#alternatives").append(c);}
+const DAY=86400000;
+function jstKey(now){
+ const parts=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Tokyo",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(now);
+ const get=k=>parts.find(p=>p.type===k).value;
+ return get("year")+"-"+get("month")+"-"+get("day");
 }
-if(typeof document!=="undefined")render();
-if(typeof module!=="undefined")module.exports={dateKey,active};
+function dayNumber(key){return Math.floor(Date.parse(key+"T00:00:00Z")/DAY);}
+function dateLabel(date){return new Intl.DateTimeFormat("ja-JP",{timeZone:"Asia/Tokyo",month:"long",day:"numeric",weekday:"short"}).format(date);}
+function instantLabel(date){return new Intl.DateTimeFormat("ja-JP",{timeZone:"Asia/Tokyo",month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit",hour12:false}).format(date);}
+function safeUrl(value){try{const u=new URL(value);return u.protocol==="https:"&&!u.username&&!u.password;}catch{return false;}}
+function fresh(v,now){const age=dayNumber(jstKey(now))-dayNumber(v.checked);return Number.isFinite(age)&&age>=0&&age<=14;}
+function active(v,now){return !v.retired&&safeUrl(v.url)&&fresh(v,now)&&(!v.startsAt||new Date(v.startsAt)<=now)&&(!v.endsAt||new Date(v.endsAt)>now);}
+function category(v){if(v.category.startsWith("お出かけ"))return"お出かけ";if(v.category.startsWith("もらう"))return"もらう";return v.category;}
+function primaryCandidate(v){return !v.fallbackOnly&&!["claim","sample"].includes(v.kind)&&category(v)!=="お出かけ";}
+function selectDaily(data,now){
+ const key=jstKey(now),pool=data.items.filter(v=>active(v,now)),direct=pool.find(v=>v.id===data.schedule[key]&&primaryCandidate(v));
+ const stable=pool.filter(v=>!v.endsAt&&primaryCandidate(v)), other=pool.filter(primaryCandidate), fallback=stable.length?stable:other;
+ const index=fallback.length?((dayNumber(key)%fallback.length)+fallback.length)%fallback.length:0;
+ return {key,pool,hero:direct||fallback[index]||null,scheduled:!!direct};
+}
+function chooseAlternatives(pool,hero,region,key){
+ const used=new Set(hero?[hero.id]:[]),slots=[
+ ["5分だけ暇な人へ",v=>v.minutes<=5&&primaryCandidate(v)],
+ ["30分以上暇な人へ",v=>v.minutes>=30&&primaryCandidate(v)],
+ ["外出したい人へ",v=>category(v)==="お出かけ"&&(!region||v.region===region)]
+ ];
+ const results=[];
+ for(let [label,pred] of slots){
+  const matches=pool.filter(v=>!used.has(v.id)&&pred(v));
+  const index=matches.length?((dayNumber(key)%matches.length)+matches.length)%matches.length:0;
+  const v=matches[index];if(v){results.push({label,item:v});used.add(v.id);}
+ }
+ return results;
+}
+function deadlineLabel(v,now){
+ if(!v.endsAt)return null;
+ const end=new Date(v.endsAt),diff=end-now;if(diff<=0)return"終了";
+ // A midnight exclusive boundary describes the preceding calendar day.
+ const dayEnd=instantLabel(end).endsWith("00:00")||instantLabel(end).endsWith("24:00");
+ const last=dayEnd?dateLabel(new Date(end-DAY))+"まで":instantLabel(end)+"まで";
+ if(diff<DAY)return"24時間以内に終了予定｜"+last;
+ return last;
+}
+function tone(v){return category(v)==="ゲーム"?"play":category(v)==="動画"?"watch":category(v)==="お出かけ"?"outside":"read"}
+function validate(data){
+ const errors=[];if(!Array.isArray(data.items)||!data.schedule)return["items/schedule required"];
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(data.checked||""))errors.push("checked date required");
+ const ids=new Set();
+ for(const v of data.items){
+   if(!/^[a-z0-9-]+$/.test(v.id||"")||ids.has(v.id))errors.push("invalid duplicate id: "+v.id);ids.add(v.id);
+   for(const f of ["title","category","symbol","description","conditions","source","url","checked"])if(typeof v[f]!=="string"||!v[f].trim())errors.push(v.id+" "+f);
+   if(!safeUrl(v.url))errors.push(v.id+" insecure URL");
+   if(!/^\d{4}-\d{2}-\d{2}$/.test(v.checked||"")||!Number.isFinite(dayNumber(v.checked)))errors.push(v.id+" checked");
+   if(!Number.isFinite(v.minutes)||v.minutes<1||v.minutes>600)errors.push(v.id+" minutes");
+   for(const f of ["startsAt","endsAt"])if(v[f]&&(!Number.isFinite(Date.parse(v[f]))||!/(Z|[+-]\d{2}:\d{2})$/.test(v[f])))errors.push(v.id+" "+f);
+   if(v.startsAt&&v.endsAt&&Date.parse(v.startsAt)>=Date.parse(v.endsAt))errors.push(v.id+" range");
+ }
+ for(const [date,id] of Object.entries(data.schedule)){
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!ids.has(id))errors.push("schedule "+date);
+ }
+ return errors;
+}
+if(typeof module!=="undefined")module.exports={jstKey,active,selectDaily,chooseAlternatives,deadlineLabel,validate,category,primaryCandidate};
+if(typeof document==="undefined")return;
+const data=window.HIMA_DATA,$=s=>document.querySelector(s),state={now:new Date(),hero:null,region:"",filter:"すべて",limit:6};
+function storeGet(key){try{return localStorage.getItem(key)||""}catch{return""}}
+function storeSet(key,value){try{localStorage.setItem(key,value)}catch{}}
+function el(tag,value,cls){const e=document.createElement(tag);if(value!=null)e.textContent=value;if(cls)e.className=cls;return e;}
+function append(parent,tag,value,cls){const e=el(tag,value,cls);parent.append(e);return e;}
+function tagify(parent,labels){parent.replaceChildren();labels.forEach(t=>append(parent,"span",t,"tag"))}
+function cta(v){return v.cta||(category(v)==="小説"?"今すぐ読む":category(v)==="漫画"?"漫画を読む":category(v)==="ゲーム"?"遊ぶ":category(v)==="動画"?"視聴する":"公式案内へ")}
+function renderHero(v,extra=false){
+ const title=$("#hero-title"), link=$("#hero-link");
+ $("#hero-label").textContent=extra?"もうひとつの提案":"今日のイチオシ";
+ $("#hero-deadline").hidden=true;$("#hero-detail").hidden=true;
+ if(!v){title.textContent="新しいおすすめを準備中";$("#hero-desc").textContent="次の確認までお待ちください。";$("#hero-conditions").textContent="";link.hidden=true;$("#another").hidden=true;return;}
+ link.hidden=false;$("#another").hidden=false;
+ tagify($("#hero-tags"),[v.category,"0円","約"+v.minutes+"分"]);
+ title.textContent=v.title;$("#hero-desc").textContent=v.description;
+ $("#hero-conditions").textContent=v.conditions;$("#hero-symbol").textContent=v.symbol;
+ $(".illustration").dataset.tone=tone(v);
+ link.href=v.url;link.textContent=cta(v)+" ↗";$("#hero-detail").href="articles/"+encodeURIComponent(v.id)+"/";$("#hero-detail").hidden=false;
+ $("#hero-source").textContent="出典："+v.source+"｜確認："+v.checked.replaceAll("-","/");
+ const deadline=deadlineLabel(v,state.now);if(deadline){$("#hero-deadline").textContent=deadline;$("#hero-deadline").hidden=false;}
+}
+function card(v,label,upcoming=false){
+ const c=el("article",null,"mini");
+ append(c,"span",label||v.category,"slot");const icon=append(c,"span",v.symbol,"icon");icon.setAttribute("aria-hidden","true");
+ append(c,"h3",v.title);
+ if(upcoming)append(c,"p","開始予定："+instantLabel(new Date(v.startsAt)),"deadline");
+ else {const deadline=deadlineLabel(v,state.now);if(deadline)append(c,"p",deadline,"deadline");}
+ append(c,"p",v.description);append(c,"p",v.conditions);
+ append(c,"p","約"+v.minutes+"分｜"+v.source+"｜確認 "+v.checked.replaceAll("-","/"),"source");
+ const a=append(c,"a",(upcoming?"公式の予定を見る":cta(v))+" ↗","cta");a.href=v.url;const detail=append(c,"a","詳しい条件","detail-link");detail.href="articles/"+encodeURIComponent(v.id)+"/";
+ return c;
+}
+function safeSection(id,list,items,make){const s=$(id),g=$(list);g.replaceChildren();items.forEach(v=>g.append(make(v)));s.hidden=items.length===0}
+function renderAlternatives(){
+ const selected=chooseAlternatives(state.pool,state.hero,state.region,state.key);
+ $("#alternatives").replaceChildren();
+ for(const x of selected)$("#alternatives").append(card(x.item,x.label));
+ if(state.region&&!selected.some(x=>category(x.item)==="お出かけ"))append($("#alternatives"),"p","選択した地域の掲載情報はまだありません。","muted");
+}
+function catalog(){
+ const list=state.pool.filter(v=>state.filter==="すべて"||category(v)===state.filter);
+ const rows=list.slice(0,state.limit);$("#catalog").replaceChildren();for(const item of rows)$("#catalog").append(card(item));
+ $("#match-count").textContent=list.length+"件の掲載候補";
+ $("#more").hidden=state.limit>=list.length;
+ for(const b of $("#filters").children)b.setAttribute("aria-pressed",String(b.textContent===state.filter));
+}
+function start(now=new Date()){
+ state.now=now;const x=selectDaily(data,now);Object.assign(state,x);
+ $("#today").dateTime=x.key;$("#today").textContent=dateLabel(now);
+ $("#freshness").textContent=x.scheduled?"日替わりの提案":"保存済み候補から";
+ $("#updated").textContent="情報の最終確認："+data.checked.replaceAll("-","/")+"。各カードの確認日と期限をご参照ください。";
+ renderHero(x.hero);const candidates=x.pool.filter(v=>v.id!==x.hero?.id&&primaryCandidate(v));
+ $("#another").hidden=candidates.length===0;
+ $("#another").onclick=()=>{const candidates=state.pool.filter(primaryCandidate);if(candidates.length<2)return;const i=candidates.findIndex(v=>v.id===state.hero?.id);state.hero=candidates[(i+1)%candidates.length];renderHero(state.hero,true);renderAlternatives();};
+ const regions=[...new Set(x.pool.filter(v=>v.region).map(v=>v.region))].sort((a,b)=>a.localeCompare(b,"ja"));const region=$("#region");region.replaceChildren(el("option","指定なし"));
+ region.children[0].value="";for(const r of regions){const opt=append(region,"option",r);opt.value=r;}
+ const saved=storeGet("hima-region");state.region=regions.includes(saved)?saved:"";region.value=state.region;
+ region.onchange=()=>{state.region=region.value;storeSet("hima-region",state.region);renderAlternatives()};
+ renderAlternatives();
+ const urgent=x.pool.filter(v=>v.endsAt&&v.id!==x.hero?.id&&new Date(v.endsAt)-now<=3*DAY).sort((a,b)=>Date.parse(a.endsAt)-Date.parse(b.endsAt)).slice(0,3);
+ safeSection("#urgent","#urgent-list",urgent,v=>card(v,"期間限定"));
+ const upcoming=data.items.filter(v=>safeUrl(v.url)&&fresh(v,now)&&v.startsAt&&Date.parse(v.startsAt)>now&&Date.parse(v.startsAt)-now<=14*DAY&&(!v.endsAt||Date.parse(v.endsAt)>Date.parse(v.startsAt))).sort((a,b)=>Date.parse(a.startsAt)-Date.parse(b.startsAt)).slice(0,3);
+ safeSection("#upcoming","#upcoming-list",upcoming,v=>card(v,v.category,true));
+ const cats=["すべて",...new Set(x.pool.map(category))];$("#filters").replaceChildren();state.filter="すべて";state.limit=6;
+ for(const name of cats){const b=append($("#filters"),"button",name,"filter");b.type="button";b.onclick=()=>{state.filter=name;state.limit=6;catalog()};}
+ $("#more").onclick=()=>{state.limit+=6;catalog()};catalog();
+ const archive=Object.entries(data.schedule).filter(([key])=>key<x.key).sort((a,b)=>b[0].localeCompare(a[0])).map(([key,id])=>({key,item:x.pool.find(v=>v.id===id)})).filter(a=>a.item).slice(0,7);
+ safeSection("#archive","#archive-list",archive,v=>card(v.item,v.key.replaceAll("-","/")));
+}
+$("#share").onclick=async()=>{const url=location.origin+location.pathname;try{if(navigator.share)await navigator.share({title:"今日の暇つぶし",text:"今日、何しよう？ 無料で楽しめることをひとつ。",url});else if(navigator.clipboard){await navigator.clipboard.writeText(url);$("#share").textContent="リンクをコピーしました";}}catch{/* user may cancel share */}};
+start();
+// If the tab stays open, refresh after a date boundary or a live offer expires.
+setInterval(()=>{const now=new Date();if(jstKey(now)!==state.key||state.pool.some(v=>v.endsAt&&new Date(v.endsAt)<=now))start(now)},60000);
 })();
