@@ -5,10 +5,10 @@ function jstDay(now){return new Intl.DateTimeFormat("sv-SE",{timeZone:"Asia/Toky
 function update(now=new Date()){
  if(!item||!status)return;
  if(item.retired||(item.endsAt&&Date.parse(item.endsAt)<=now)){status.textContent="無料期間終了・掲載終了";if(cta)cta.hidden=true;return;}
- if(item.startsAt&&Date.parse(item.startsAt)>now){status.textContent="無料開始前";return;}
+ if(item.startsAt&&Date.parse(item.startsAt)>now){status.textContent="無料開始前";if(cta){cta.hidden=false;cta.textContent="公式の予定を見る ↗";}return;}
  const age=Date.parse(jstDay(now))-Date.parse(item.checked);
  if(!Number.isFinite(age)||age<0||age>14*86400000){status.textContent="無料条件の再確認待ち";if(cta)cta.hidden=true;return;}
- status.textContent="確認時点で無料";
+ status.textContent="確認時点で無料";if(cta){cta.hidden=false;cta.textContent=(item.cta||"公式サイトへ")+" ↗";}
 }
 update();setInterval(update,60000);
 })();

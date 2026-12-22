@@ -6,7 +6,11 @@ function jstKey(now){
  const get=k=>parts.find(p=>p.type===k).value;
  return get("year")+"-"+get("month")+"-"+get("day");
 }
-function dayNumber(key){return Math.floor(Date.parse(key+"T00:00:00Z")/DAY);}
+function dayNumber(key){
+ if(typeof key!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(key))return NaN;
+ const ms=Date.parse(key+"T00:00:00Z");
+ return Number.isFinite(ms)&&new Date(ms).toISOString().slice(0,10)===key?ms/DAY:NaN;
+}
 function dateLabel(date){return new Intl.DateTimeFormat("ja-JP",{timeZone:"Asia/Tokyo",month:"long",day:"numeric",weekday:"short"}).format(date);}
 function instantLabel(date){return new Intl.DateTimeFormat("ja-JP",{timeZone:"Asia/Tokyo",month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit",hour12:false}).format(date);}
 function safeUrl(value){try{const u=new URL(value);return u.protocol==="https:"&&!u.username&&!u.password;}catch{return false;}}
@@ -45,20 +49,26 @@ function deadlineLabel(v,now){
 }
 function tone(v){return category(v)==="ゲーム"?"play":category(v)==="動画"?"watch":category(v)==="お出かけ"?"outside":"read"}
 function validate(data){
- const errors=[];if(!Array.isArray(data.items)||!data.schedule)return["items/schedule required"];
- if(!/^\d{4}-\d{2}-\d{2}$/.test(data.checked||""))errors.push("checked date required");
+ const errors=[];if(!data||!Array.isArray(data.items)||!data.schedule||typeof data.schedule!=="object"||Array.isArray(data.schedule))return["items/schedule required"];
+ if(!Number.isFinite(dayNumber(data.checked)))errors.push("checked date required");
  const ids=new Set();
  for(const v of data.items){
+   if(!v||typeof v!=="object"){errors.push("invalid item");continue;}
    if(!/^[a-z0-9-]+$/.test(v.id||"")||ids.has(v.id))errors.push("invalid duplicate id: "+v.id);ids.add(v.id);
    for(const f of ["title","category","symbol","description","conditions","source","url","checked"])if(typeof v[f]!=="string"||!v[f].trim())errors.push(v.id+" "+f);
    if(!safeUrl(v.url))errors.push(v.id+" insecure URL");
+   if(v.source==="青空文庫"&&!/^https:\/\/www\.aozora\.gr\.jp\/cards\/\d+\/files\/[^/]+\.html$/.test(v.url))errors.push(v.id+" Aozora body URL required");
+   if(dayNumber(v.checked)>dayNumber(data.checked))errors.push(v.id+" checked later than site");
+   if(typeof v.category==="string"&&v.category.startsWith("お出かけ")&&!v.region)errors.push(v.id+" region required");
+   if(v.editorial!==undefined&&(!Array.isArray(v.editorial)||v.editorial.some(p=>typeof p!=="string")))errors.push(v.id+" editorial");
+   if(v.retired!==undefined&&typeof v.retired!=="boolean")errors.push(v.id+" retired");
    if(!/^\d{4}-\d{2}-\d{2}$/.test(v.checked||"")||!Number.isFinite(dayNumber(v.checked)))errors.push(v.id+" checked");
    if(!Number.isFinite(v.minutes)||v.minutes<1||v.minutes>600)errors.push(v.id+" minutes");
    for(const f of ["startsAt","endsAt"])if(v[f]&&(!Number.isFinite(Date.parse(v[f]))||!/(Z|[+-]\d{2}:\d{2})$/.test(v[f])))errors.push(v.id+" "+f);
    if(v.startsAt&&v.endsAt&&Date.parse(v.startsAt)>=Date.parse(v.endsAt))errors.push(v.id+" range");
  }
  for(const [date,id] of Object.entries(data.schedule)){
-  if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!ids.has(id))errors.push("schedule "+date);
+  if(!Number.isFinite(dayNumber(date))||!ids.has(id))errors.push("schedule "+date);
  }
  return errors;
 }
@@ -75,7 +85,7 @@ function renderHero(v,extra=false){
  const title=$("#hero-title"), link=$("#hero-link");
  $("#hero-label").textContent=extra?"もうひとつの提案":"今日のイチオシ";
  $("#hero-deadline").hidden=true;$("#hero-detail").hidden=true;
- if(!v){title.textContent="新しいおすすめを準備中";$("#hero-desc").textContent="次の確認までお待ちください。";$("#hero-conditions").textContent="";link.hidden=true;$("#another").hidden=true;return;}
+ if(!v){$("#hero-tags").replaceChildren();$("#hero-source").textContent="";$("#hero-symbol").textContent="☀";title.textContent="新しいおすすめを準備中";$("#hero-desc").textContent="次の確認までお待ちください。";$("#hero-conditions").textContent="";link.hidden=true;$("#another").hidden=true;return;}
  link.hidden=false;$("#another").hidden=false;
  tagify($("#hero-tags"),[v.category,"0円","約"+v.minutes+"分"]);
  title.textContent=v.title;$("#hero-desc").textContent=v.description;
@@ -125,7 +135,7 @@ function start(now=new Date()){
  renderAlternatives();
  const urgent=x.pool.filter(v=>v.endsAt&&v.id!==x.hero?.id&&new Date(v.endsAt)-now<=3*DAY).sort((a,b)=>Date.parse(a.endsAt)-Date.parse(b.endsAt)).slice(0,3);
  safeSection("#urgent","#urgent-list",urgent,v=>card(v,"期間限定"));
- const upcoming=data.items.filter(v=>safeUrl(v.url)&&fresh(v,now)&&v.startsAt&&Date.parse(v.startsAt)>now&&Date.parse(v.startsAt)-now<=14*DAY&&(!v.endsAt||Date.parse(v.endsAt)>Date.parse(v.startsAt))).sort((a,b)=>Date.parse(a.startsAt)-Date.parse(b.startsAt)).slice(0,3);
+ const upcoming=data.items.filter(v=>!v.retired&&safeUrl(v.url)&&fresh(v,now)&&v.startsAt&&Date.parse(v.startsAt)>now&&Date.parse(v.startsAt)-now<=14*DAY&&(!v.endsAt||Date.parse(v.endsAt)>Date.parse(v.startsAt))).sort((a,b)=>Date.parse(a.startsAt)-Date.parse(b.startsAt)).slice(0,3);
  safeSection("#upcoming","#upcoming-list",upcoming,v=>card(v,v.category,true));
  const cats=["すべて",...new Set(x.pool.map(category))];$("#filters").replaceChildren();state.filter="すべて";state.limit=6;
  for(const name of cats){const b=append($("#filters"),"button",name,"filter");b.type="button";b.onclick=()=>{state.filter=name;state.limit=6;catalog()};}

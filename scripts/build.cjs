@@ -22,15 +22,16 @@ function article(i,c,now){
  const state=expired(i,now)?'無料期間終了・掲載終了':upcoming(i,now)?'無料開始前':!isFresh(i,now)?'無料条件の再確認待ち':'確認時点で無料';
  const deadline=i.endsAt?'掲載期限（終了境界・日本時間）：'+e(new Date(i.endsAt).toLocaleString('ja-JP',{timeZone:'Asia/Tokyo'})):'期限の明示なし。最新情報は公式ページで確認。';
  const notes=(i.editorial||[]).map(s=>'<p>'+e(s)+'</p>').join('');
- const cta=expired(i,now)?'<p>現在のおすすめへ戻って、無料で利用できる候補を選んでください。</p>':'<a id="article-cta" class="primary" href="'+official+'">'+e(i.cta||'公式サイトへ')+' ↗</a>';
+ const cta=expired(i,now)?'<p>現在のおすすめへ戻って、無料で利用できる候補を選んでください。</p>':'<a id="article-cta" class="primary"'+(!isFresh(i,now)?' hidden':'')+' href="'+official+'">'+e(upcoming(i,now)?'公式の予定を見る':i.cta||'公式サイトへ')+' ↗</a>';
  return '<!doctype html>\n<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title+'｜'+name+'</title><meta name="description" content="'+description+'"><meta name="robots" content="'+(indexArticle(i,c,now)?'index,follow':'noindex,follow')+'"><link rel="canonical" href="'+url+'"><meta property="og:type" content="article"><meta property="og:title" content="'+title+'｜'+name+'"><meta property="og:description" content="'+description+'"><meta property="og:url" content="'+url+'"><meta name="twitter:card" content="summary"><link rel="icon" href="../../icon.svg"><link rel="stylesheet" href="../../style.css"><script defer src="../../data.js"></script><script defer src="../../article.js"></script></head><body data-article-id="'+e(i.id)+'"><header class="mast"><a href="../../" class="brand"><span class="mark" aria-hidden="true">☀</span>'+name+'</a><a href="../../#about" class="about-link">掲載方針</a></header><main><article class="article-page"><a href="../../" class="about-link">← 今日のおすすめへ</a><p class="kicker">'+e(i.category)+'｜約'+e(i.minutes)+'分</p><h1>'+title+'</h1><p class="article-state" id="article-state">'+e(state)+'</p><p>'+description+'</p><div class="article-facts"><h2>無料になる範囲・利用条件</h2><p>'+e(i.conditions)+'</p><p>'+deadline+'</p><p class="source">出典：'+source+'｜情報確認日 '+e(i.checked)+'</p></div>'+cta+(notes?'<h2>楽しみ方</h2>'+notes:'')+'<p class="muted">提供条件は変更される場合があります。</p><a href="../../" class="another">今日の暇つぶしへ戻る</a></article></main><footer>© '+name+'</footer></body></html>\n';
 }
 function build({configFile=path.join(ROOT,'config/site.json'),out=ROOT,now=new Date(),dataFile=path.join(ROOT,'data.js')}={}){
  const c=parseSite(JSON.parse(fs.readFileSync(configFile,'utf8'))),d=readData(dataFile);
  const validate=require('../app.js').validate;const errs=validate(d);if(errs.length)throw Error(errs.join('; '));
  const write=(r,s)=>{const file=path.join(out,r);fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,s)};
+ const current=require('../app.js').selectDaily(d,now).hero;
  let tpl=fs.readFileSync(path.join(ROOT,'templates/home.html'),'utf8');
- write('index.html',tpl.replaceAll('{{CANONICAL}}',escapeHtml(canonical(c))).replaceAll('{{ROBOTS}}',c.indexing?'index,follow':'noindex,follow'));
+ write('index.html',tpl.replaceAll('{{CANONICAL}}',escapeHtml(canonical(c))).replaceAll('{{FALLBACK_ARTICLE}}',current?escapeHtml(route(c,current.id)):'./#about').replaceAll('{{ROBOTS}}',c.indexing?'index,follow':'noindex,follow'));
  const pages=[{path:'',lastmod:d.checked}];
  for(const i of d.items){const r=route(c,i.id);write(r+'index.html',article(i,c,now));if(indexArticle(i,c,now))pages.push({path:r,lastmod:i.checked});}
  const map=Object.fromEntries(d.items.map(i=>[i.id,route(c,i.id)]));

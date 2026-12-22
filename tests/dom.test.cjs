@@ -1,6 +1,6 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
 const html=fs.readFileSync(require('node:path').join(__dirname,'../index.html'),'utf8');
-const data=fs.readFileSync(require('node:path').join(__dirname,'../data.js'),'utf8');
+const data=fs.readFileSync(require('node:path').join(__dirname,'fixtures/initial-data.js'),'utf8');
 const script=fs.readFileSync(require('node:path').join(__dirname,'../app.js'),'utf8');
 class E{
  constructor(tag){this.tag=tag;this.children=[];this.dataset={};this.attrs={};this.textContent='';this.hidden=false;this.value='';}

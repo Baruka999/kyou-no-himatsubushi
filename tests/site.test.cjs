@@ -1,8 +1,9 @@
 const test=require('node:test'),assert=require('node:assert/strict');
-global.window={};require('../data.js');const d=window.HIMA_DATA;
+global.window={};require('./fixtures/initial-data.js');const d=window.HIMA_DATA;
+require('../data.js');const live=window.HIMA_DATA;
 const {jstKey,active,selectDaily,chooseAlternatives,deadlineLabel,validate,primaryCandidate}=require('../app.js');
 const now=(s)=>new Date(s);
-test('data includes source and free conditions for every item',()=>assert.deepEqual(validate(d),[]));
+test('data includes source and free conditions for every item',()=>assert.deepEqual(validate(live),[]));
 test('Japan day boundary does not follow device timezone',()=>{
  assert.equal(jstKey(now('2026-12-22T14:59:59Z')),'2026-12-22');assert.equal(jstKey(now('2026-12-22T15:00:00Z')),'2026-12-23')
 });
