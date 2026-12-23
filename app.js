@@ -24,11 +24,20 @@ function selectDaily(data,now){
  const index=fallback.length?((dayNumber(key)%fallback.length)+fallback.length)%fallback.length:0;
  return {key,pool,hero:direct||fallback[index]||null,scheduled:!!direct};
 }
+function openDay(v,key){return !(v.closedDates||[]).includes(key)&&!(v.closedWeekdays||[]).includes(new Date(dayNumber(key)*DAY).getUTCDay())}
+function catalogItems(pool,filter,query,region,sort){
+ const norm=s=>String(s||"").normalize("NFKC").toLowerCase().trim();
+ const terms=norm(query).split(/\s+/).filter(Boolean);
+ const list=pool.filter(v=>(filter==="すべて"||category(v)===filter)&&(!(filter==="お出かけ"&&region)||v.region===region)&&terms.every(t=>norm([v.title,v.category,v.description,v.source,v.region,v.conditions].join(" ")).includes(t)));
+ if(sort==="time")return list.sort((a,b)=>a.minutes-b.minutes||b.checked.localeCompare(a.checked));
+ if(sort==="deadline")return list.sort((a,b)=>(a.endsAt?Date.parse(a.endsAt):Infinity)-(b.endsAt?Date.parse(b.endsAt):Infinity)||b.checked.localeCompare(a.checked));
+ return list.sort((a,b)=>b.checked.localeCompare(a.checked));
+}
 function chooseAlternatives(pool,hero,region,key){
  const used=new Set(hero?[hero.id]:[]),slots=[
  ["5分だけ暇な人へ",v=>v.minutes<=5&&primaryCandidate(v)],
  ["30分以上暇な人へ",v=>v.minutes>=30&&primaryCandidate(v)],
- ["外出したい人へ",v=>category(v)==="お出かけ"&&(!region||v.region===region)]
+ ["外出したい人へ",v=>category(v)==="お出かけ"&&openDay(v,key)&&(!region||v.region===region)]
  ];
  const results=[];
  for(let [label,pred] of slots){
@@ -61,6 +70,8 @@ function validate(data){
    if(dayNumber(v.checked)>dayNumber(data.checked))errors.push(v.id+" checked later than site");
    if(typeof v.category==="string"&&v.category.startsWith("お出かけ")&&!v.region)errors.push(v.id+" region required");
    if(v.editorial!==undefined&&(!Array.isArray(v.editorial)||v.editorial.some(p=>typeof p!=="string")))errors.push(v.id+" editorial");
+   if(v.closedDates!==undefined&&(!Array.isArray(v.closedDates)||v.closedDates.some(a=>!Number.isFinite(dayNumber(a)))))errors.push(v.id+" closedDates");
+   if(v.closedWeekdays!==undefined&&(!Array.isArray(v.closedWeekdays)||v.closedWeekdays.some(a=>!Number.isInteger(a)||a<0||a>6)))errors.push(v.id+" closedWeekdays");
    if(v.retired!==undefined&&typeof v.retired!=="boolean")errors.push(v.id+" retired");
    if(!/^\d{4}-\d{2}-\d{2}$/.test(v.checked||"")||!Number.isFinite(dayNumber(v.checked)))errors.push(v.id+" checked");
    if(!Number.isFinite(v.minutes)||v.minutes<1||v.minutes>600)errors.push(v.id+" minutes");
@@ -72,9 +83,9 @@ function validate(data){
  }
  return errors;
 }
-if(typeof module!=="undefined")module.exports={jstKey,active,selectDaily,chooseAlternatives,deadlineLabel,validate,category,primaryCandidate};
+if(typeof module!=="undefined")module.exports={jstKey,active,selectDaily,chooseAlternatives,deadlineLabel,validate,category,primaryCandidate,catalogItems,openDay};
 if(typeof document==="undefined")return;
-const data=window.HIMA_DATA,$=s=>document.querySelector(s),state={now:new Date(),hero:null,region:"",filter:"すべて",limit:6};
+const data=window.HIMA_DATA,$=s=>document.querySelector(s),state={now:new Date(),hero:null,region:"",filter:"すべて",query:"",sort:"new",limit:6};
 function storeGet(key){try{return localStorage.getItem(key)||""}catch{return""}}
 function storeSet(key,value){try{localStorage.setItem(key,value)}catch{}}
 function el(tag,value,cls){const e=document.createElement(tag);if(value!=null)e.textContent=value;if(cls)e.className=cls;return e;}
@@ -97,10 +108,10 @@ function renderHero(v,extra=false){
 }
 function card(v,label,upcoming=false){
  const c=el("article",null,"mini");
- append(c,"span",label||v.category,"slot");const icon=append(c,"span",v.symbol,"icon");icon.setAttribute("aria-hidden","true");
+ append(c,"span",(label||v.category)+(v.kind==="claim"?"｜受け取り条件あり":v.kind==="sample"?"｜試供品":""),"slot");const icon=append(c,"span",v.symbol,"icon");icon.setAttribute("aria-hidden","true");
  append(c,"h3",v.title);
  if(upcoming)append(c,"p","開始予定："+instantLabel(new Date(v.startsAt)),"deadline");
- else {const deadline=deadlineLabel(v,state.now);if(deadline)append(c,"p",deadline,"deadline");}
+ else {const deadline=deadlineLabel(v,state.now);if(deadline)append(c,"p",deadline,"deadline");if(category(v)==="お出かけ"&&!openDay(v,state.key))append(c,"p","本日は通常休館日｜最新の開館情報を確認","deadline");}
  append(c,"p",v.description);append(c,"p",v.conditions);
  append(c,"p","約"+v.minutes+"分｜"+v.source+"｜確認 "+v.checked.replaceAll("-","/"),"source");
  const a=append(c,"a",(upcoming?"公式の予定を見る":cta(v))+" ↗","cta");a.href=v.url;const detail=append(c,"a","詳しい条件","detail-link");detail.href="articles/"+encodeURIComponent(v.id)+"/";
@@ -111,12 +122,13 @@ function renderAlternatives(){
  const selected=chooseAlternatives(state.pool,state.hero,state.region,state.key);
  $("#alternatives").replaceChildren();
  for(const x of selected)$("#alternatives").append(card(x.item,x.label));
- if(state.region&&!selected.some(x=>category(x.item)==="お出かけ"))append($("#alternatives"),"p","選択した地域の掲載情報はまだありません。","muted");
+ if(state.region&&!selected.some(x=>category(x.item)==="お出かけ"))append($("#alternatives"),"p","選択した地域で今日案内できる候補はありません。休館日や別の地域も確認できます。","muted");
 }
 function catalog(){
- const list=state.pool.filter(v=>state.filter==="すべて"||category(v)===state.filter);
+ const list=catalogItems(state.pool,state.filter,state.query,state.region,state.sort);
  const rows=list.slice(0,state.limit);$("#catalog").replaceChildren();for(const item of rows)$("#catalog").append(card(item));
- $("#match-count").textContent=list.length+"件の掲載候補";
+ $("#match-count").textContent=list.length+"件の掲載候補"+(state.filter==="お出かけ"&&state.region?"（"+state.region+"）":"");
+ if(!list.length)append($("#catalog"),"p","一致する無料情報はありません。別のジャンルやキーワードを試してみてください。","muted");
  $("#more").hidden=state.limit>=list.length;
  for(const b of $("#filters").children)b.setAttribute("aria-pressed",String(b.textContent===state.filter));
 }
@@ -131,13 +143,17 @@ function start(now=new Date()){
  const regions=[...new Set(x.pool.filter(v=>v.region).map(v=>v.region))].sort((a,b)=>a.localeCompare(b,"ja"));const region=$("#region");region.replaceChildren(el("option","指定なし"));
  region.children[0].value="";for(const r of regions){const opt=append(region,"option",r);opt.value=r;}
  const saved=storeGet("hima-region");state.region=regions.includes(saved)?saved:"";region.value=state.region;
- region.onchange=()=>{state.region=region.value;storeSet("hima-region",state.region);renderAlternatives()};
+ region.onchange=()=>{state.region=region.value;storeSet("hima-region",state.region);renderAlternatives();state.limit=6;catalog()};
  renderAlternatives();
  const urgent=x.pool.filter(v=>v.endsAt&&v.id!==x.hero?.id&&new Date(v.endsAt)-now<=3*DAY).sort((a,b)=>Date.parse(a.endsAt)-Date.parse(b.endsAt)).slice(0,3);
  safeSection("#urgent","#urgent-list",urgent,v=>card(v,"期間限定"));
  const upcoming=data.items.filter(v=>!v.retired&&safeUrl(v.url)&&fresh(v,now)&&v.startsAt&&Date.parse(v.startsAt)>now&&Date.parse(v.startsAt)-now<=14*DAY&&(!v.endsAt||Date.parse(v.endsAt)>Date.parse(v.startsAt))).sort((a,b)=>Date.parse(a.startsAt)-Date.parse(b.startsAt)).slice(0,3);
  safeSection("#upcoming","#upcoming-list",upcoming,v=>card(v,v.category,true));
- const cats=["すべて",...new Set(x.pool.map(category))];$("#filters").replaceChildren();state.filter="すべて";state.limit=6;
+ const cats=["すべて",...new Set(x.pool.map(category))];$("#filters").replaceChildren();state.filter="すべて";state.limit=6;state.query="";state.sort="new";
+ $("#catalog-total").textContent=x.pool.length+"件";
+ const search=$("#catalog-search"),sort=$("#catalog-sort");search.value="";sort.value="new";
+ search.oninput=()=>{state.query=search.value;state.limit=6;catalog()};
+ sort.onchange=()=>{state.sort=sort.value;state.limit=6;catalog()};
  for(const name of cats){const b=append($("#filters"),"button",name,"filter");b.type="button";b.onclick=()=>{state.filter=name;state.limit=6;catalog()};}
  $("#more").onclick=()=>{state.limit+=6;catalog()};catalog();
  const archive=Object.entries(data.schedule).filter(([key])=>key<x.key).sort((a,b)=>b[0].localeCompare(a[0])).map(([key,id])=>({key,item:x.pool.find(v=>v.id===id)})).filter(a=>a.item).slice(0,7);
