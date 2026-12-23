@@ -1,5 +1,5 @@
 window.HIMA_DATA = {
-  "checked": "2026-12-23",
+  "checked": "2026-12-24",
   "items": [
     {
       "id": "fanfare",
@@ -24,7 +24,7 @@ window.HIMA_DATA = {
       "conditions": "青空文庫の小説本文へ直接移動。会員登録不要。",
       "source": "青空文庫",
       "url": "https://www.aozora.gr.jp/cards/000148/files/799_14972.html",
-      "checked": "2026-12-22",
+      "checked": "2026-12-24",
       "cta": "今すぐ読む",
       "editorial": [
         "全十話の連作ですが、まず「第一夜」だけを選べば短い空き時間でも始められます。本文ページには冒頭から並んでいます。",
@@ -41,7 +41,7 @@ window.HIMA_DATA = {
       "conditions": "公式ブラウザゲーム。端末によって操作方法が異なります。",
       "source": "Google Doodles",
       "url": "https://doodles.google/doodle/doodle-champion-island-games-begin/",
-      "checked": "2026-12-22",
+      "checked": "2026-12-24",
       "cta": "ゲームを始める"
     },
     {
@@ -72,7 +72,7 @@ window.HIMA_DATA = {
       "conditions": "青空文庫で全文を無料公開。会員登録不要。",
       "source": "青空文庫",
       "url": "https://www.aozora.gr.jp/cards/000081/files/456_15050.html",
-      "checked": "2026-12-22",
+      "checked": "2026-12-24",
       "cta": "今すぐ読む",
       "editorial": [
         "章をまたいで読んでもよい長さです。途中でやめるときはブラウザのページを残して、好きな時間にまた続けてください。",
@@ -149,7 +149,7 @@ window.HIMA_DATA = {
       "conditions": "公式ブラウザゲーム。端末によって操作方法が異なります。",
       "source": "Google Doodles",
       "url": "https://doodles.google/doodle/30th-anniversary-of-pac-man/",
-      "checked": "2026-12-22",
+      "checked": "2026-12-24",
       "cta": "ゲームを始める",
       "editorial": [
         "時間が短い日は一回だけプレイするつもりで始めると、区切りをつけやすいです。公式ページを開いてイラストからゲームへ進めます。",
@@ -272,7 +272,7 @@ window.HIMA_DATA = {
       "conditions": "青空文庫の本文へ直接移動。会員登録不要。",
       "source": "青空文庫",
       "url": "https://www.aozora.gr.jp/cards/000081/files/43754_17659.html",
-      "checked": "2026-12-22",
+      "checked": "2026-12-24",
       "cta": "今すぐ読む",
       "editorial": [
         "一話で完結する短編なので、長い連載を始めるほど時間がないときにも向いています。先にあらすじを読まずに始めるのがおすすめです。",
@@ -289,7 +289,7 @@ window.HIMA_DATA = {
       "conditions": "国立国会図書館の電子展示会を無料閲覧。来館・登録不要。",
       "source": "国立国会図書館",
       "url": "https://www.ndl.go.jp/gallery/exhibitions/202112",
-      "checked": "2026-12-23",
+      "checked": "2026-12-24",
       "cta": "電子展示を見る",
       "editorial": [
         "最初に出島の絵で島の形を確認してから、クリスマスと正月の章に進むと、当時の暮らしが想像しやすくなります。",
@@ -340,7 +340,7 @@ window.HIMA_DATA = {
       "conditions": "ディズニー公式YouTubeで本編1話を無料公開。広告が表示される場合あり。Disney+の契約は不要。この配信は12/24 16:59まで。",
       "source": "ディズニー公式 YouTube",
       "url": "https://www.youtube.com/watch?v=yYnIcxdaIag",
-      "checked": "2026-12-23",
+      "checked": "2026-12-24",
       "endsAt": "2026-12-24T17:00:00+09:00",
       "cta": "公式動画を観る",
       "editorial": [
@@ -395,7 +395,7 @@ window.HIMA_DATA = {
       "conditions": "公式YouTubeで第7〜13話を無料公開。12/25 20:59まで。広告が表示される場合あり。25分は1話の目安。",
       "source": "KING AMUSEMENT CREATIVE 公式YouTube",
       "url": "https://www.youtube.com/watch?v=va6Gz8EbnXI",
-      "checked": "2026-12-23",
+      "checked": "2026-12-24",
       "cta": "公式動画を観る",
       "editorial": [
         "動画の冒頭から第7話を視聴できます。まとめ動画なので、概要欄のタイムスタンプで目的の話へ移動できます。",
@@ -1118,12 +1118,113 @@ window.HIMA_DATA = {
         "1〜3巻の無料期限が先に来るため、今日は第1巻から第3巻を優先するのがおすすめです。4〜7巻には12月31日までの表示があります。",
         "倉田三ノ路・小学館の『猫猫の後宮謎解き手帳』の単行本が対象です。同名の小説版や別のコミック版と混同しないようにしてください。"
       ]
+    },
+    {
+      "id": "christmas-carol",
+      "title": "ディッケンズ『クリスマス・カロル』",
+      "category": "小説",
+      "symbol": "🎄",
+      "minutes": 90,
+      "description": "クリスマス・イヴ、孤独な老人スクルージは不思議な訪問者に出会います。聖夜の名作を、温かい飲み物とともに読んでみませんか。",
+      "conditions": "青空文庫で森田草平訳の全文を無料公開。会員登録不要。",
+      "source": "青空文庫",
+      "url": "https://www.aozora.gr.jp/cards/000914/files/4328_8144.html",
+      "checked": "2026-12-24",
+      "cta": "今すぐ読む",
+      "editorial": [
+        "過去・現在・未来のクリスマスをたどる物語です。最初の幽霊が訪れる場面まで読んで、いったん休憩するのもおすすめです。",
+        "こちらは森田草平訳。現代の訳と比べると表現に時代の味わいがあります。90分は通読の目安で、時間がなければ一場面ずつ読めます。"
+      ]
+    },
+    {
+      "id": "giant-killing-booklive",
+      "title": "GIANT KILLING 1〜3巻",
+      "category": "漫画",
+      "symbol": "⚽",
+      "minutes": 115,
+      "description": "弱小サッカークラブの新監督・達海猛がチームを立て直す物語。選手だけでなく、戦術や監督の視点からサッカーを楽しめます。",
+      "conditions": "講談社の単行本1〜3巻が12月28日まで期間限定無料。4巻以降は対象外。",
+      "source": "ブックライブ",
+      "url": "https://booklive.jp/product/index/title_id/2555481/vol_no/001",
+      "checked": "2026-12-24",
+      "endsAt": "2026-12-29T00:00:00+09:00",
+      "cta": "1巻を無料で読む",
+      "volumeLinks": [
+        {
+          "number": 1,
+          "url": "https://booklive.jp/product/index/title_id/2555481/vol_no/001"
+        },
+        {
+          "number": 2,
+          "url": "https://booklive.jp/product/index/title_id/2555481/vol_no/002"
+        },
+        {
+          "number": 3,
+          "url": "https://booklive.jp/product/index/title_id/2555481/vol_no/003"
+        }
+      ],
+      "editorial": [
+        "各巻のページを開いたら「無料で読む」を選択してください。試し読み数ページではなく、期間限定の無料読書対象となる単行本3巻分です。",
+        "監督がどんな情報からチームや相手を分析するのかを意識して読むと、試合以外の場面も面白くなります。約115分は3巻分の目安です。"
+      ]
+    },
+    {
+      "id": "boushoku-berserk-cmoa",
+      "title": "暴食のベルセルク THE COMIC 1〜8巻",
+      "category": "漫画",
+      "symbol": "📚",
+      "minutes": 300,
+      "description": "役に立たないと思われていたスキル「暴食」の本当の力に目覚めた少年フェイトのダークファンタジー。漫画版の単行本8巻をじっくり楽しめます。",
+      "conditions": "コミック版の単行本1〜8巻が2027年1月6日まで期間限定無料。9巻以降は対象外。",
+      "source": "コミックシーモア",
+      "url": "https://www.cmoa.jp/title/161322/",
+      "checked": "2026-12-24",
+      "endsAt": "2027-01-07T00:00:00+09:00",
+      "cta": "1巻を無料で読む",
+      "volumeLinks": [
+        {
+          "number": 1,
+          "url": "https://www.cmoa.jp/title/161322/"
+        },
+        {
+          "number": 2,
+          "url": "https://www.cmoa.jp/title/161322/vol/2/"
+        },
+        {
+          "number": 3,
+          "url": "https://www.cmoa.jp/title/161322/vol/3/"
+        },
+        {
+          "number": 4,
+          "url": "https://www.cmoa.jp/title/161322/vol/4/"
+        },
+        {
+          "number": 5,
+          "url": "https://www.cmoa.jp/title/161322/vol/5/"
+        },
+        {
+          "number": 6,
+          "url": "https://www.cmoa.jp/title/161322/vol/6/"
+        },
+        {
+          "number": 7,
+          "url": "https://www.cmoa.jp/title/161322/vol/7/"
+        },
+        {
+          "number": 8,
+          "url": "https://www.cmoa.jp/title/161322/vol/8/"
+        }
+      ],
+      "editorial": [
+        "対象は滝乃大祐による「暴食のベルセルク～俺だけレベルという概念を突破する～ THE COMIC」の単行本です。各巻ページの「無料で読む」を選択してください。",
+        "8巻分あるため、空いた時間に1巻ずつ読み進めるのにも向いています。約300分は8巻分の読了目安。バトルやダークファンタジーが好きな人におすすめです。"
+      ]
     }
   ],
   "schedule": {
     "2026-12-22": "dream",
     "2026-12-23": "stitch-rufus",
-    "2026-12-24": "dejima-christmas",
+    "2026-12-24": "christmas-carol",
     "2026-12-25": "puzzle-party",
     "2026-12-26": "making-train-model",
     "2026-12-27": "hyottoko-hero",
@@ -1138,6 +1239,10 @@ window.HIMA_DATA = {
     "2026-12-23": [
       "golden-kamuy-booklive",
       "kusuriya-cmoa"
+    ],
+    "2026-12-24": [
+      "giant-killing-booklive",
+      "boushoku-berserk-cmoa"
     ]
   }
 };
