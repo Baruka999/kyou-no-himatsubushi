@@ -24,8 +24,14 @@ function selectDaily(data,now){
  const index=fallback.length?((dayNumber(key)%fallback.length)+fallback.length)%fallback.length:0;
  return {key,pool,hero:direct||fallback[index]||null,scheduled:!!direct};
 }
+function mangaScheduleKey(data,now){
+ const key=jstKey(now),schedule=data.mangaSchedule||{};
+ if(Object.hasOwn(schedule,key))return key;
+ // Only the latest prior selection is eligible; do not resurrect deliberately replaced picks.
+ return Object.keys(schedule).filter(date=>date<key).sort().at(-1)||null;
+}
 function chooseManga(data,now){
- const key=jstKey(now),ids=data.mangaSchedule?.[key]||[];
+ const key=mangaScheduleKey(data,now),ids=data.mangaSchedule?.[key]||[];
  return [...new Set(ids)].map(id=>data.items.find(v=>v.id===id)).filter(v=>v&&category(v)==="漫画"&&v.volumeLinks?.length>=2&&active(v,now)).slice(0,2);
 }
 function openDay(v,key){return !(v.closedDates||[]).includes(key)&&!(v.closedWeekdays||[]).includes(new Date(dayNumber(key)*DAY).getUTCDay())}
@@ -94,7 +100,7 @@ function validate(data){
  }
  return errors;
 }
-if(typeof module!=="undefined")module.exports={jstKey,active,selectDaily,chooseAlternatives,deadlineLabel,validate,category,primaryCandidate,catalogItems,openDay,chooseManga};
+if(typeof module!=="undefined")module.exports={jstKey,active,selectDaily,chooseAlternatives,deadlineLabel,validate,category,primaryCandidate,catalogItems,openDay,chooseManga,mangaScheduleKey};
 if(typeof document==="undefined")return;
 const data=window.HIMA_DATA,$=s=>document.querySelector(s),state={now:new Date(),hero:null,region:"",filter:"すべて",query:"",sort:"new",limit:6};
 function storeGet(key){try{return localStorage.getItem(key)||""}catch{return""}}
@@ -157,7 +163,9 @@ function start(now=new Date()){
  const saved=storeGet("hima-region");state.region=regions.includes(saved)?saved:"";region.value=state.region;
  region.onchange=()=>{state.region=region.value;storeSet("hima-region",state.region);renderAlternatives();state.limit=6;catalog()};
  renderAlternatives();
- const manga=chooseManga(data,now);
+ const manga=chooseManga(data,now),mangaToday=mangaScheduleKey(data,now)===x.key;
+ $("#daily-manga-heading").textContent=mangaToday?"今日の無料漫画・まとめ読み":"現在読める無料漫画・まとめ読み";
+ $("#daily-manga-intro").textContent=mangaToday?"単行本を複数巻、0円で。今日のおすすめを厳選しました。":"前回のおすすめのうち、確認済みの無料期間内の作品です。";
  safeSection("#daily-manga","#daily-manga-list",manga,v=>card(v,v.source+"｜"+v.volumeLinks.length+"巻無料",false,true));
  const urgent=x.pool.filter(v=>v.endsAt&&!manga.some(m=>m.id===v.id)&&v.id!==x.hero?.id&&new Date(v.endsAt)-now<=3*DAY).sort((a,b)=>Date.parse(a.endsAt)-Date.parse(b.endsAt)).slice(0,3);
  safeSection("#urgent","#urgent-list",urgent,v=>card(v,"期間限定"));

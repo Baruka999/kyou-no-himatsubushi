@@ -1,6 +1,6 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict');
-const {chooseManga,validate}=require('../app.js');
+const {chooseManga,validate,mangaScheduleKey}=require('../app.js');
 const date='2026-12-23';
 function item(id,endsAt='2026-12-24T00:00:00+09:00'){
  return {id,title:id,category:'漫画',symbol:'📚',description:'無料の単行本',conditions:'2巻無料',source:'公式',url:'https://example.com/1',checked:date,minutes:60,endsAt,volumeLinks:[{number:1,url:'https://example.com/1'},{number:2,url:'https://example.com/2'}]};
@@ -22,4 +22,17 @@ test('schedule is optional for older data and no unscheduled offers appear',()=>
  const old={...d};delete old.mangaSchedule;
  assert.deepEqual(validate(old),[]);
  assert.deepEqual(chooseManga(old,new Date(date+'T10:00:00+09:00')),[]);
+});
+
+test('midnight carryover preserves only still-free picks and distinguishes date for heading',()=>{
+ const latest={...d,mangaSchedule:{[date]:[a.id,b.id]}};
+ const midnight=new Date('2026-12-24T00:00:00+09:00');
+ assert.equal(mangaScheduleKey(latest,midnight),date);
+ assert.deepEqual(chooseManga(latest,midnight).map(x=>x.id),['second']);
+ assert.deepEqual(chooseManga(latest,new Date('2026-12-24T06:59:00+09:00')).map(x=>x.id),['second']);
+ assert.deepEqual(chooseManga(latest,new Date('2026-12-25T00:00:00+09:00')),[]);
+ assert.equal(mangaScheduleKey(d,midnight),'2026-12-24');
+ const empty={...latest,mangaSchedule:{...latest.mangaSchedule,'2026-12-24':[]}};
+ assert.deepEqual(chooseManga(empty,midnight),[]);
+ assert.deepEqual(chooseManga(empty,new Date('2026-12-25T00:00:00+09:00')),[]);
 });
