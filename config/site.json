@@ -3,5 +3,8 @@
   "origin": "https://baruka999.github.io",
   "basePath": "/kyou-no-himatsubushi",
   "articlePrefix": "articles",
-  "indexing": true
+  "indexing": true,
+  "analytics": {
+    "goatcounterCode": ""
+  }
 }
