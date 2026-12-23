@@ -24,6 +24,10 @@ function selectDaily(data,now){
  const index=fallback.length?((dayNumber(key)%fallback.length)+fallback.length)%fallback.length:0;
  return {key,pool,hero:direct||fallback[index]||null,scheduled:!!direct};
 }
+function chooseManga(data,now){
+ const key=jstKey(now),ids=data.mangaSchedule?.[key]||[];
+ return [...new Set(ids)].map(id=>data.items.find(v=>v.id===id)).filter(v=>v&&category(v)==="漫画"&&v.volumeLinks?.length>=2&&active(v,now)).slice(0,2);
+}
 function openDay(v,key){return !(v.closedDates||[]).includes(key)&&!(v.closedWeekdays||[]).includes(new Date(dayNumber(key)*DAY).getUTCDay())}
 function catalogItems(pool,filter,query,region,sort){
  const norm=s=>String(s||"").normalize("NFKC").toLowerCase().trim();
@@ -72,6 +76,7 @@ function validate(data){
    if(v.editorial!==undefined&&(!Array.isArray(v.editorial)||v.editorial.some(p=>typeof p!=="string")))errors.push(v.id+" editorial");
    if(v.closedDates!==undefined&&(!Array.isArray(v.closedDates)||v.closedDates.some(a=>!Number.isFinite(dayNumber(a)))))errors.push(v.id+" closedDates");
    if(v.closedWeekdays!==undefined&&(!Array.isArray(v.closedWeekdays)||v.closedWeekdays.some(a=>!Number.isInteger(a)||a<0||a>6)))errors.push(v.id+" closedWeekdays");
+   if(v.volumeLinks!==undefined&&(!Array.isArray(v.volumeLinks)||v.category!=="漫画"||!v.endsAt||v.volumeLinks.length<2||v.volumeLinks.some(x=>!x||!Number.isInteger(x.number)||x.number<1||!safeUrl(x.url))||new Set(v.volumeLinks.map(x=>x?.number)).size!==v.volumeLinks.length))errors.push(v.id+" volumeLinks");
    if(v.retired!==undefined&&typeof v.retired!=="boolean")errors.push(v.id+" retired");
    if(!/^\d{4}-\d{2}-\d{2}$/.test(v.checked||"")||!Number.isFinite(dayNumber(v.checked)))errors.push(v.id+" checked");
    if(!Number.isFinite(v.minutes)||v.minutes<1||v.minutes>600)errors.push(v.id+" minutes");
@@ -81,9 +86,15 @@ function validate(data){
  for(const [date,id] of Object.entries(data.schedule)){
   if(!Number.isFinite(dayNumber(date))||!ids.has(id))errors.push("schedule "+date);
  }
+ if(data.mangaSchedule!==undefined){
+  if(!data.mangaSchedule||typeof data.mangaSchedule!=="object"||Array.isArray(data.mangaSchedule))errors.push("mangaSchedule invalid");
+  else for(const [date,picks] of Object.entries(data.mangaSchedule)){
+   if(!Number.isFinite(dayNumber(date))||!Array.isArray(picks)||picks.length>2||new Set(picks).size!==picks.length||picks.some(id=>!data.items.some(v=>v.id===id&&v.category==="漫画"&&v.volumeLinks?.length>=2)))errors.push("mangaSchedule "+date);
+  }
+ }
  return errors;
 }
-if(typeof module!=="undefined")module.exports={jstKey,active,selectDaily,chooseAlternatives,deadlineLabel,validate,category,primaryCandidate,catalogItems,openDay};
+if(typeof module!=="undefined")module.exports={jstKey,active,selectDaily,chooseAlternatives,deadlineLabel,validate,category,primaryCandidate,catalogItems,openDay,chooseManga};
 if(typeof document==="undefined")return;
 const data=window.HIMA_DATA,$=s=>document.querySelector(s),state={now:new Date(),hero:null,region:"",filter:"すべて",query:"",sort:"new",limit:6};
 function storeGet(key){try{return localStorage.getItem(key)||""}catch{return""}}
@@ -106,7 +117,7 @@ function renderHero(v,extra=false){
  $("#hero-source").textContent="出典："+v.source+"｜確認："+v.checked.replaceAll("-","/");
  const deadline=deadlineLabel(v,state.now);if(deadline){$("#hero-deadline").textContent=deadline;$("#hero-deadline").hidden=false;}
 }
-function card(v,label,upcoming=false){
+function card(v,label,upcoming=false,showVolumes=false){
  const c=el("article",null,"mini");
  append(c,"span",(label||v.category)+(v.kind==="claim"?"｜受け取り条件あり":v.kind==="sample"?"｜試供品":""),"slot");const icon=append(c,"span",v.symbol,"icon");icon.setAttribute("aria-hidden","true");
  append(c,"h3",v.title);
@@ -115,6 +126,7 @@ function card(v,label,upcoming=false){
  append(c,"p",v.description);append(c,"p",v.conditions);
  append(c,"p","約"+v.minutes+"分｜"+v.source+"｜確認 "+v.checked.replaceAll("-","/"),"source");
  const a=append(c,"a",(upcoming?"公式の予定を見る":cta(v))+" ↗","cta");a.href=v.url;const detail=append(c,"a","詳しい条件","detail-link");detail.href="articles/"+encodeURIComponent(v.id)+"/";
+ if(showVolumes&&v.volumeLinks){const links=append(c,"div",null,"volume-links");for(const volume of v.volumeLinks){const link=append(links,"a",volume.number+"巻","volume-link");link.href=volume.url;}}
  return c;
 }
 function safeSection(id,list,items,make){const s=$(id),g=$(list);g.replaceChildren();items.forEach(v=>g.append(make(v)));s.hidden=items.length===0}
@@ -145,7 +157,9 @@ function start(now=new Date()){
  const saved=storeGet("hima-region");state.region=regions.includes(saved)?saved:"";region.value=state.region;
  region.onchange=()=>{state.region=region.value;storeSet("hima-region",state.region);renderAlternatives();state.limit=6;catalog()};
  renderAlternatives();
- const urgent=x.pool.filter(v=>v.endsAt&&v.id!==x.hero?.id&&new Date(v.endsAt)-now<=3*DAY).sort((a,b)=>Date.parse(a.endsAt)-Date.parse(b.endsAt)).slice(0,3);
+ const manga=chooseManga(data,now);
+ safeSection("#daily-manga","#daily-manga-list",manga,v=>card(v,v.source+"｜"+v.volumeLinks.length+"巻無料",false,true));
+ const urgent=x.pool.filter(v=>v.endsAt&&!manga.some(m=>m.id===v.id)&&v.id!==x.hero?.id&&new Date(v.endsAt)-now<=3*DAY).sort((a,b)=>Date.parse(a.endsAt)-Date.parse(b.endsAt)).slice(0,3);
  safeSection("#urgent","#urgent-list",urgent,v=>card(v,"期間限定"));
  const upcoming=data.items.filter(v=>!v.retired&&safeUrl(v.url)&&fresh(v,now)&&v.startsAt&&Date.parse(v.startsAt)>now&&Date.parse(v.startsAt)-now<=14*DAY&&(!v.endsAt||Date.parse(v.endsAt)>Date.parse(v.startsAt))).sort((a,b)=>Date.parse(a.startsAt)-Date.parse(b.startsAt)).slice(0,3);
  safeSection("#upcoming","#upcoming-list",upcoming,v=>card(v,v.category,true));

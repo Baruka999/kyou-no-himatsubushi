@@ -1034,6 +1034,90 @@ window.HIMA_DATA = {
       ],
       "kind": "sample",
       "endsAt": "2028-01-01T00:00:00+09:00"
+    },
+    {
+      "id": "golden-kamuy-booklive",
+      "title": "ゴールデンカムイ 1〜4巻",
+      "category": "漫画",
+      "symbol": "📚",
+      "minutes": 150,
+      "description": "明治末期の北海道を舞台に、元兵士・杉元とアイヌの少女アシㇼパが埋蔵金を追う冒険活劇。単行本4巻分を無料で一気読み。",
+      "conditions": "単行本1〜4巻が12月31日まで期間限定無料。5巻以降は対象外。",
+      "source": "ブックライブ",
+      "url": "https://booklive.jp/product/index/title_id/301031/vol_no/001",
+      "checked": "2026-12-23",
+      "endsAt": "2027-01-01T00:00:00+09:00",
+      "cta": "1巻を無料で読む",
+      "volumeLinks": [
+        {
+          "number": 1,
+          "url": "https://booklive.jp/product/index/title_id/301031/vol_no/001"
+        },
+        {
+          "number": 2,
+          "url": "https://booklive.jp/product/index/title_id/301031/vol_no/002"
+        },
+        {
+          "number": 3,
+          "url": "https://booklive.jp/product/index/title_id/301031/vol_no/003"
+        },
+        {
+          "number": 4,
+          "url": "https://booklive.jp/product/index/title_id/301031/vol_no/004"
+        }
+      ],
+      "editorial": [
+        "まず第1巻の無料読書ボタンから始め、読み終えたら第2巻へ。単話版ではなく、単行本で4巻分をまとめて読める企画です。",
+        "北海道の風景や食文化、謎解きと冒険が交差する作品。約150分は4巻を通して読む場合の大まかな目安です。"
+      ]
+    },
+    {
+      "id": "kusuriya-cmoa",
+      "title": "薬屋のひとりごと～猫猫の後宮謎解き手帳～ 1〜7巻",
+      "category": "漫画",
+      "symbol": "📚",
+      "minutes": 260,
+      "description": "薬の知識を持つ猫猫が後宮の不可解な事件を解いていく、倉田三ノ路によるコミック版。単行本7巻分を無料で読めます。",
+      "conditions": "1〜3巻は12月23日まで、4〜7巻は12月31日まで期間限定無料。8巻以降は対象外。7巻すべて読めるのは今日まで。",
+      "source": "コミックシーモア",
+      "url": "https://www.cmoa.jp/title/142003/",
+      "checked": "2026-12-23",
+      "endsAt": "2026-12-24T00:00:00+09:00",
+      "cta": "1巻を無料で読む",
+      "volumeLinks": [
+        {
+          "number": 1,
+          "url": "https://www.cmoa.jp/title/142003/"
+        },
+        {
+          "number": 2,
+          "url": "https://www.cmoa.jp/title/142003/vol/2/"
+        },
+        {
+          "number": 3,
+          "url": "https://www.cmoa.jp/title/142003/vol/3/"
+        },
+        {
+          "number": 4,
+          "url": "https://www.cmoa.jp/title/142003/vol/4/"
+        },
+        {
+          "number": 5,
+          "url": "https://www.cmoa.jp/title/142003/vol/5/"
+        },
+        {
+          "number": 6,
+          "url": "https://www.cmoa.jp/title/142003/vol/6/"
+        },
+        {
+          "number": 7,
+          "url": "https://www.cmoa.jp/title/142003/vol/7/"
+        }
+      ],
+      "editorial": [
+        "1〜3巻の無料期限が先に来るため、今日は第1巻から第3巻を優先するのがおすすめです。4〜7巻には12月31日までの表示があります。",
+        "倉田三ノ路・小学館の『猫猫の後宮謎解き手帳』の単行本が対象です。同名の小説版や別のコミック版と混同しないようにしてください。"
+      ]
     }
   ],
   "schedule": {
@@ -1049,5 +1133,11 @@ window.HIMA_DATA = {
     "2026-12-31": "kingdom",
     "2027-01-01": "garian",
     "2027-01-02": "dagwon"
+  },
+  "mangaSchedule": {
+    "2026-12-23": [
+      "golden-kamuy-booklive",
+      "kusuriya-cmoa"
+    ]
   }
 };
