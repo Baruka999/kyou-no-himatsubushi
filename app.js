@@ -128,7 +128,7 @@ function card(v,label,upcoming=false,showVolumes=false){
  append(c,"span",(label||v.category)+(v.kind==="claim"?"｜受け取り条件あり":v.kind==="sample"?"｜試供品":""),"slot");const icon=append(c,"span",v.symbol,"icon");icon.setAttribute("aria-hidden","true");
  append(c,"h3",v.title);
  if(upcoming)append(c,"p","開始予定："+instantLabel(new Date(v.startsAt)),"deadline");
- else {const deadline=deadlineLabel(v,state.now);if(deadline)append(c,"p",deadline,"deadline");if(category(v)==="お出かけ"&&!openDay(v,state.key))append(c,"p","本日は通常休館日｜最新の開館情報を確認","deadline");}
+ else {const deadline=deadlineLabel(v,state.now);if(deadline)append(c,"p",deadline,"deadline");if(category(v)==="お出かけ"&&!openDay(v,state.key))append(c,"p","本日は休館日｜最新の開館情報を確認","deadline");}
  append(c,"p",v.description);append(c,"p",v.conditions);
  append(c,"p","約"+v.minutes+"分｜"+v.source+"｜確認 "+v.checked.replaceAll("-","/"),"source");
  const a=append(c,"a",(upcoming?"公式の予定を見る":cta(v))+" ↗","cta");a.href=v.url;const detail=append(c,"a","詳しい条件","detail-link");detail.href="articles/"+encodeURIComponent(v.id)+"/";
