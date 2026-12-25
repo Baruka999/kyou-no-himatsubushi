@@ -1,5 +1,5 @@
 window.HIMA_DATA = {
-  "checked": "2026-12-25",
+  "checked": "2026-12-26",
   "items": [
     {
       "id": "fanfare",
@@ -173,7 +173,7 @@ window.HIMA_DATA = {
       "conditions": "国立文化財機構のe国宝。掲載画像と解説をブラウザで鑑賞。",
       "source": "e国宝",
       "url": "https://emuseum.nich.go.jp/detail?content_base_id=100321&content_part_id=1&langId=ja",
-      "checked": "2026-12-22",
+      "checked": "2026-12-26",
       "cta": "作品を鑑賞する",
       "editorial": [
         "画面に表示された屏風の構成だけでなく、人物の表情と雲の輪郭など、二つの細部を順番に拡大して見比べてみましょう。",
@@ -264,7 +264,7 @@ window.HIMA_DATA = {
       "conditions": "12月31日20時から1月2日23時59分までの期間限定無料配信。公式の配信案内。",
       "source": "サンライズワールド",
       "url": "https://www.sunrise-world.net/news/news.php?id=30256",
-      "checked": "2026-12-22",
+      "checked": "2026-12-26",
       "startsAt": "2026-12-31T20:00:00+09:00",
       "endsAt": "2027-01-03T00:00:00+09:00",
       "cta": "公式配信案内へ"
@@ -279,7 +279,7 @@ window.HIMA_DATA = {
       "conditions": "1月1日20時から1月3日23時59分までの期間限定無料配信。公式の配信案内。",
       "source": "サンライズワールド",
       "url": "https://www.sunrise-world.net/news/news.php?id=30256",
-      "checked": "2026-12-22",
+      "checked": "2026-12-26",
       "startsAt": "2027-01-01T20:00:00+09:00",
       "endsAt": "2027-01-04T00:00:00+09:00",
       "cta": "公式配信案内へ"
@@ -294,7 +294,7 @@ window.HIMA_DATA = {
       "conditions": "両脇1回分。1人1回、日本国内への配送。応募フォームでアンケートと必要事項を入力。到着目安1〜2か月。",
       "source": "ニベア花王",
       "url": "https://www.kao.co.jp/8x4men/patesampleCP2027/",
-      "checked": "2026-12-22",
+      "checked": "2026-12-26",
       "startsAt": "2026-12-14T00:00:00+09:00",
       "endsAt": "2028-01-01T00:00:00+09:00",
       "cta": "応募条件を確認",
@@ -845,7 +845,7 @@ window.HIMA_DATA = {
       "conditions": "JSTの公開映像。視聴無料。動画プレーヤーで広告が出る場合があります。",
       "source": "科学技術振興機構（JST）",
       "url": "https://scienceportal.jst.go.jp/sciencechannel/b250601334/",
-      "checked": "2026-12-23",
+      "checked": "2026-12-26",
       "cta": "映像を見る",
       "editorial": [
         "車両のパーツが少しずつ本物らしくなっていく工程を追い、印刷や塗装の細かさを見てみましょう。",
@@ -1055,7 +1055,7 @@ window.HIMA_DATA = {
       "conditions": "12/28 23:59までにローソンアプリでPontaまたはdポイントカードを初めて連携した対象者。既連携・過去連携は対象外。購入不要。利用期限12/31 23:59。",
       "source": "ローソン公式",
       "url": "https://www.lawson.co.jp/lab/app/art/1534177_8411.html",
-      "checked": "2026-12-23",
+      "checked": "2026-12-26",
       "cta": "対象条件を確認",
       "editorial": [
         "すでにポイントカードを連携したことがある人は対象外です。新規対象か公式条件を確認してから利用してください。",
@@ -1357,6 +1357,114 @@ window.HIMA_DATA = {
         "各巻ページの「無料で読む」を選びます。単話ではなく、Cuvieによる単行本5巻が対象です。",
         "技術の説明だけでなく、練習の積み重ねやライバルとの関係にも注目すると、バレエを知らなくても成長物語として楽しめます。"
       ]
+    },
+    {
+      "id": "making-eraser",
+      "title": "消しゴムができるまで",
+      "category": "動画",
+      "symbol": "🔬",
+      "minutes": 14,
+      "description": "鉛筆の線が消えるのはなぜ？ いつも使っている消しゴムが、材料から成形されるまでを工場の映像で見てみましょう。",
+      "conditions": "科学技術振興機構（JST）の公開動画。視聴無料、通信費別。動画プレーヤーで広告が出る場合があります。",
+      "source": "科学技術振興機構（JST）",
+      "url": "https://scienceportal.jst.go.jp/sciencechannel/b030601139/",
+      "checked": "2026-12-26",
+      "cta": "映像を見る",
+      "editorial": [
+        "消しゴムの材料を混ぜるところから、形を作る工程までを14分で眺められます。鉛筆の線を紙から取る仕組みも、製造過程と合わせて知ると面白いです。",
+        "2003年制作の映像です。現在の製造方法や製品の配合がすべて同じという意味ではなく、当時の加工技術を知る動画として楽しんでください。"
+      ]
+    },
+    {
+      "id": "deathloop-epic",
+      "title": "DEATHLOOP（PC版）",
+      "category": "ゲーム",
+      "symbol": "🎮",
+      "minutes": 60,
+      "description": "同じ一日が繰り返される島で、前のループから得た情報を使って脱出を目指すSFアクションゲーム。無料配布中に受け取れます。",
+      "conditions": "Epic Games StoreのWindows向けゲーム本編が期間限定0円。2026年12月27日午前1時（日本時間）まで。無料アカウントとダウンロードが必要。CERO Z（18歳以上のみ対象）。DLC・有料版は対象外。",
+      "source": "Epic Games Store",
+      "url": "https://store.epicgames.com/p/deathloop?lang=ja",
+      "checked": "2026-12-26",
+      "endsAt": "2026-12-27T01:00:00+09:00",
+      "cta": "無料で入手する",
+      "kind": "claim",
+      "editorial": [
+        "無料期間中に本編の価格が0円であることを確認し、ライブラリへ追加すれば後からプレイする楽しみができます。端末の動作条件も公式ページで確認してください。",
+        "一度で謎が解けなくても、前のループで分かったことを手掛かりにして進めることが特徴です。年齢区分を守ってお楽しみください。"
+      ]
+    },
+    {
+      "id": "blue-lock-booklive",
+      "title": "ブルーロック 1〜3巻",
+      "category": "漫画",
+      "symbol": "⚽",
+      "minutes": 115,
+      "description": "高校生の潔世一が、個の力を競うサッカー育成プロジェクトに参加。常識を覆す選手たちの競争を単行本3巻分で楽しめます。",
+      "conditions": "講談社の単行本1〜3巻が12月28日まで期間限定無料。4巻以降は対象外。",
+      "source": "ブックライブ",
+      "url": "https://booklive.jp/product/index/title_id/2555574/vol_no/001",
+      "checked": "2026-12-26",
+      "endsAt": "2026-12-29T00:00:00+09:00",
+      "cta": "1巻を無料で読む",
+      "volumeLinks": [
+        {
+          "number": 1,
+          "url": "https://booklive.jp/product/index/title_id/2555574/vol_no/001"
+        },
+        {
+          "number": 2,
+          "url": "https://booklive.jp/product/index/title_id/2555574/vol_no/002"
+        },
+        {
+          "number": 3,
+          "url": "https://booklive.jp/product/index/title_id/2555574/vol_no/003"
+        }
+      ],
+      "editorial": [
+        "各巻のページで「無料で読む」を選ぶと対象巻が読めます。単話ではなく、単行本の1巻から3巻までです。",
+        "サッカーの知識がなくても、選手同士の個性と考え方の違いを追って読むと楽しめます。約115分は3巻分の目安です。"
+      ]
+    },
+    {
+      "id": "gantz-cmoa",
+      "title": "GANTZ 1〜5巻",
+      "category": "漫画",
+      "symbol": "📚",
+      "minutes": 190,
+      "description": "見知らぬ部屋に集められた人々が、不思議な黒い球と未知の存在を巡る事件に巻き込まれていくSF漫画。単行本5巻をまとめ読みできます。",
+      "conditions": "奥浩哉作・集英社の単行本1〜5巻が2027年1月5日まで期間限定無料。6巻以降は対象外。暴力描写を含みます。",
+      "source": "コミックシーモア",
+      "url": "https://www.cmoa.jp/title/59997/",
+      "checked": "2026-12-26",
+      "endsAt": "2027-01-06T00:00:00+09:00",
+      "cta": "1巻を無料で読む",
+      "volumeLinks": [
+        {
+          "number": 1,
+          "url": "https://www.cmoa.jp/title/59997/"
+        },
+        {
+          "number": 2,
+          "url": "https://www.cmoa.jp/title/59997/vol/2/"
+        },
+        {
+          "number": 3,
+          "url": "https://www.cmoa.jp/title/59997/vol/3/"
+        },
+        {
+          "number": 4,
+          "url": "https://www.cmoa.jp/title/59997/vol/4/"
+        },
+        {
+          "number": 5,
+          "url": "https://www.cmoa.jp/title/59997/vol/5/"
+        }
+      ],
+      "editorial": [
+        "対象は奥浩哉による単行本の1巻から5巻までです。公式巻ページで「無料で読む」を選択してください。",
+        "謎の仕組みや登場人物の行動が少しずつ分かる序盤を、ネタバレなしで読み進めてみましょう。暴力的な表現が苦手な場合は別の漫画を選んでください。"
+      ]
     }
   ],
   "schedule": {
@@ -1364,7 +1472,7 @@ window.HIMA_DATA = {
     "2026-12-23": "stitch-rufus",
     "2026-12-24": "christmas-carol",
     "2026-12-25": "puzzle-party",
-    "2026-12-26": "making-train-model",
+    "2026-12-26": "making-eraser",
     "2026-12-27": "hyottoko-hero",
     "2026-12-28": "blob-opera",
     "2026-12-29": "showa-100",
@@ -1385,6 +1493,10 @@ window.HIMA_DATA = {
     "2026-12-25": [
       "shingeki-booklive",
       "grand-scene-cmoa"
+    ],
+    "2026-12-26": [
+      "blue-lock-booklive",
+      "gantz-cmoa"
     ]
   }
 };
