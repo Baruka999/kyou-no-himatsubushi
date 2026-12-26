@@ -102,7 +102,7 @@ function validate(data){
 }
 if(typeof module!=="undefined")module.exports={jstKey,active,selectDaily,chooseAlternatives,deadlineLabel,validate,category,primaryCandidate,catalogItems,openDay,chooseManga,mangaScheduleKey};
 if(typeof document==="undefined")return;
-const data=window.HIMA_DATA,$=s=>document.querySelector(s),state={now:new Date(),hero:null,region:"",filter:"すべて",query:"",sort:"new",limit:6};
+const data=window.HIMA_DATA,$=s=>document.querySelector(s),state={now:new Date(),hero:null,extra:false,region:"",filter:"すべて",query:"",sort:"new",limit:6};
 function storeGet(key){try{return localStorage.getItem(key)||""}catch{return""}}
 function storeSet(key,value){try{localStorage.setItem(key,value)}catch{}}
 function el(tag,value,cls){const e=document.createElement(tag);if(value!=null)e.textContent=value;if(cls)e.className=cls;return e;}
@@ -151,29 +151,33 @@ function catalog(){
  for(const b of $("#filters").children)b.setAttribute("aria-pressed",String(b.textContent===state.filter));
 }
 function start(now=new Date()){
- state.now=now;const x=selectDaily(data,now);Object.assign(state,x);
+ const x=selectDaily(data,now),sameDay=state.key===x.key;
+ const rotated=sameDay&&state.extra&&x.pool.find(v=>v.id===state.hero?.id);
+ state.now=now;Object.assign(state,x);state.extra=!!rotated;
+ if(rotated)state.hero=rotated;
  $("#today").dateTime=x.key;$("#today").textContent=dateLabel(now);
  $("#freshness").textContent=x.scheduled?"日替わりの提案":"保存済み候補から";
  $("#updated").textContent="情報の最終確認："+data.checked.replaceAll("-","/")+"。各カードの確認日と期限をご参照ください。";
- renderHero(x.hero);const candidates=x.pool.filter(v=>v.id!==x.hero?.id&&primaryCandidate(v));
+ renderHero(state.hero,state.extra);const candidates=x.pool.filter(v=>v.id!==state.hero?.id&&primaryCandidate(v));
  $("#another").hidden=candidates.length===0;
- $("#another").onclick=()=>{const candidates=state.pool.filter(primaryCandidate);if(candidates.length<2)return;const i=candidates.findIndex(v=>v.id===state.hero?.id);state.hero=candidates[(i+1)%candidates.length];renderHero(state.hero,true);renderAlternatives();};
+ $("#another").onclick=()=>{const candidates=state.pool.filter(primaryCandidate);if(candidates.length<2)return;const i=candidates.findIndex(v=>v.id===state.hero?.id);state.hero=candidates[(i+1)%candidates.length];state.extra=true;renderHero(state.hero,true);renderAlternatives();};
  const regions=[...new Set(x.pool.filter(v=>v.region).map(v=>v.region))].sort((a,b)=>a.localeCompare(b,"ja"));const region=$("#region");region.replaceChildren(el("option","指定なし"));
  region.children[0].value="";for(const r of regions){const opt=append(region,"option",r);opt.value=r;}
- const saved=storeGet("hima-region");state.region=regions.includes(saved)?saved:"";region.value=state.region;
+ const saved=sameDay?state.region:storeGet("hima-region");state.region=regions.includes(saved)?saved:"";region.value=state.region;
  region.onchange=()=>{state.region=region.value;storeSet("hima-region",state.region);renderAlternatives();state.limit=6;catalog()};
  renderAlternatives();
  const manga=chooseManga(data,now),mangaToday=mangaScheduleKey(data,now)===x.key;
  $("#daily-manga-heading").textContent=mangaToday?"今日の無料漫画・まとめ読み":"現在読める無料漫画・まとめ読み";
  $("#daily-manga-intro").textContent=mangaToday?"単行本を複数巻、0円で。今日のおすすめを厳選しました。":"前回のおすすめのうち、確認済みの無料期間内の作品です。";
  safeSection("#daily-manga","#daily-manga-list",manga,v=>card(v,v.source+"｜"+v.volumeLinks.length+"巻無料",false,true));
- const urgent=x.pool.filter(v=>v.endsAt&&!manga.some(m=>m.id===v.id)&&v.id!==x.hero?.id&&new Date(v.endsAt)-now<=3*DAY).sort((a,b)=>Date.parse(a.endsAt)-Date.parse(b.endsAt)).slice(0,3);
+ const urgent=x.pool.filter(v=>v.endsAt&&!manga.some(m=>m.id===v.id)&&v.id!==state.hero?.id&&new Date(v.endsAt)-now<=3*DAY).sort((a,b)=>Date.parse(a.endsAt)-Date.parse(b.endsAt)).slice(0,3);
  safeSection("#urgent","#urgent-list",urgent,v=>card(v,"期間限定"));
  const upcoming=data.items.filter(v=>!v.retired&&safeUrl(v.url)&&fresh(v,now)&&v.startsAt&&Date.parse(v.startsAt)>now&&Date.parse(v.startsAt)-now<=14*DAY&&(!v.endsAt||Date.parse(v.endsAt)>Date.parse(v.startsAt))).sort((a,b)=>Date.parse(a.startsAt)-Date.parse(b.startsAt)).slice(0,3);
  safeSection("#upcoming","#upcoming-list",upcoming,v=>card(v,v.category,true));
- const cats=["すべて",...new Set(x.pool.map(category))];$("#filters").replaceChildren();state.filter="すべて";state.limit=6;state.query="";state.sort="new";
+ const cats=["すべて",...new Set(x.pool.map(category))];$("#filters").replaceChildren();if(!sameDay){state.filter="すべて";state.limit=6;state.query="";state.sort="new";}
+ if(!cats.includes(state.filter))state.filter="すべて";
  $("#catalog-total").textContent=x.pool.length+"件";
- const search=$("#catalog-search"),sort=$("#catalog-sort");search.value="";sort.value="new";
+ const search=$("#catalog-search"),sort=$("#catalog-sort");search.value=state.query;sort.value=state.sort;
  search.oninput=()=>{state.query=search.value;state.limit=6;catalog()};
  sort.onchange=()=>{state.sort=sort.value;state.limit=6;catalog()};
  for(const name of cats){const b=append($("#filters"),"button",name,"filter");b.type="button";b.onclick=()=>{state.filter=name;state.limit=6;catalog()};}
@@ -183,6 +187,10 @@ function start(now=new Date()){
 }
 $("#share").onclick=async()=>{const url=location.origin+location.pathname;try{if(navigator.share)await navigator.share({title:"今日の暇つぶし",text:"今日、何しよう？ 無料で楽しめることをひとつ。",url});else if(navigator.clipboard){await navigator.clipboard.writeText(url);$("#share").textContent="リンクをコピーしました";}}catch{/* user may cancel share */}};
 start();
-// If the tab stays open, refresh after a date boundary or a live offer expires.
-setInterval(()=>{const now=new Date();if(jstKey(now)!==state.key||state.pool.some(v=>v.endsAt&&new Date(v.endsAt)<=now))start(now)},60000);
+// Open tabs refresh at date rollover or when an eligible offer starts/expires.
+setInterval(()=>{
+ const now=new Date();
+ if(jstKey(now)!==state.key||state.pool.some(v=>v.endsAt&&new Date(v.endsAt)<=now)||
+    data.items.some(v=>v.startsAt&&new Date(v.startsAt)>state.now&&active(v,now)))start(now);
+},60000);
 })();
