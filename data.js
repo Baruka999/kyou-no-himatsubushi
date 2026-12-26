@@ -1,5 +1,5 @@
 window.HIMA_DATA = {
-  "checked": "2026-12-26",
+  "checked": "2026-12-27",
   "items": [
     {
       "id": "fanfare",
@@ -345,7 +345,7 @@ window.HIMA_DATA = {
       "conditions": "青空文庫で全文無料。会員登録不要。本文へ直接移動。",
       "source": "青空文庫",
       "url": "https://www.aozora.gr.jp/cards/000879/files/43017_17431.html",
-      "checked": "2026-12-23",
+      "checked": "2026-12-27",
       "cta": "今すぐ読む",
       "editorial": [
         "短編なので、電車を待つ間や休憩中に読み切るのに向いています。語り手が少女を見る目がどのように変わるかを追ってみてください。",
@@ -556,7 +556,7 @@ window.HIMA_DATA = {
       "conditions": "青空文庫の全文を無料公開。会員登録不要。本文に直接移動。",
       "source": "青空文庫",
       "url": "https://www.aozora.gr.jp/cards/000035/files/1567_14913.html",
-      "checked": "2026-12-23",
+      "checked": "2026-12-27",
       "cta": "今すぐ読む",
       "editorial": [
         "物語の後半は時間との競争です。メロスの気持ちがどの場面で揺らぐかを追うと、友情以外の面にも気づけます。",
@@ -573,7 +573,7 @@ window.HIMA_DATA = {
       "conditions": "青空文庫の全文を無料公開。会員登録不要。本文に直接移動。",
       "source": "青空文庫",
       "url": "https://www.aozora.gr.jp/cards/000119/files/623_18353.html",
-      "checked": "2026-12-23",
+      "checked": "2026-12-27",
       "cta": "今すぐ読む",
       "editorial": [
         "主人公がなぜ人との距離を置いたのかに注目して読むと、学生時代とは違った読み方ができるかもしれません。",
@@ -590,7 +590,7 @@ window.HIMA_DATA = {
       "conditions": "青空文庫の全文を無料公開。会員登録不要。本文に直接移動。",
       "source": "青空文庫",
       "url": "https://www.aozora.gr.jp/cards/000879/files/92_14545.html",
-      "checked": "2026-12-23",
+      "checked": "2026-12-27",
       "cta": "今すぐ読む",
       "editorial": [
         "全三節の短い構成です。極楽と地獄の風景の違いを思い浮かべながら読むと、物語の色彩が浮かんできます。",
@@ -607,7 +607,7 @@ window.HIMA_DATA = {
       "conditions": "Google公式Doodleの無料ブラウザゲーム。タッチまたはマウス操作。",
       "source": "Google Doodles",
       "url": "https://doodles.google/doodle/halloween-2016/",
-      "checked": "2026-12-23",
+      "checked": "2026-12-27",
       "cta": "ゲームを始める",
       "editorial": [
         "お化けの上にある形を見て、画面上で描いて攻撃します。初めは落ち着いて記号の向きを確かめましょう。",
@@ -624,7 +624,7 @@ window.HIMA_DATA = {
       "conditions": "Google公式Doodle。無料でブラウザからプレイ。タップ・クリック操作。",
       "source": "Google Doodles",
       "url": "https://doodles.google/doodle/celebrating-the-icc-champions-trophy-2017/",
-      "checked": "2026-12-23",
+      "checked": "2026-12-27",
       "cta": "ゲームを始める",
       "editorial": [
         "ボールが打てる位置に近づくタイミングを見てタップ。慣れたら前回より高得点を目指してみましょう。",
@@ -743,7 +743,7 @@ window.HIMA_DATA = {
       "conditions": "国立国会図書館の電子展示の閲覧は無料。来館不要。",
       "source": "国立国会図書館",
       "url": "https://www.ndl.go.jp/gallery/exhibitions/202611",
-      "checked": "2026-12-23",
+      "checked": "2026-12-27",
       "cta": "電子展示を見る",
       "editorial": [
         "雑誌の表紙や出版物のデザインを年代順に見て、文字や配色の変化を楽しめます。",
@@ -760,7 +760,7 @@ window.HIMA_DATA = {
       "conditions": "国立国会図書館の電子展示の閲覧は無料。来館不要。",
       "source": "国立国会図書館",
       "url": "https://www.ndl.go.jp/gallery/exhibitions/202504",
-      "checked": "2026-12-23",
+      "checked": "2026-12-27",
       "cta": "電子展示を見る",
       "editorial": [
         "鉄道開業後のガイドブックの地図を拡大して、現在知っている地名を探すと親しみやすくなります。",
@@ -1465,6 +1465,121 @@ window.HIMA_DATA = {
         "対象は奥浩哉による単行本の1巻から5巻までです。公式巻ページで「無料で読む」を選択してください。",
         "謎の仕組みや登場人物の行動が少しずつ分かる序盤を、ネタバレなしで読み進めてみましょう。暴力的な表現が苦手な場合は別の漫画を選んでください。"
       ]
+    },
+    {
+      "id": "shanfro-full-season",
+      "title": "シャングリラ・フロンティア 第1・2期 全50話",
+      "category": "動画",
+      "symbol": "🎬",
+      "minutes": 25,
+      "description": "難しいゲームを攻略するのが好きな主人公が、広大なVRゲームの世界へ。冬休みにまず1話から見てみませんか。",
+      "conditions": "講談社公式YouTube「フル☆アニメTV」の第1期25話・第2期25話を期間限定で無料公開。2027年1月6日16時59分（日本時間）まで。広告が表示される場合あり、通信費別。",
+      "source": "講談社・フル☆アニメTV",
+      "url": "https://www.youtube.com/playlist?list=PLcLjFXLYdR4o",
+      "checked": "2026-12-27",
+      "startsAt": "2026-12-23T17:00:00+09:00",
+      "endsAt": "2027-01-06T17:00:00+09:00",
+      "cta": "公式の無料配信を見る",
+      "editorial": [
+        "再生リストから第1期の第1話を選びましょう。25分は1話を観る目安で、全50話を一日で観る必要はありません。",
+        "ゲームの攻略法やプレイヤー同士の関係に注目して見ると、ゲームを遊ぶ人もそうでない人も楽しめます。期間限定なので途中まで観る場合も無料公開期限を確認してください。",
+        "配信期間の公式発表：講談社（2026年12月23日） https://prtimes.com/main/html/rd/p/000009195.000001719.html"
+      ]
+    },
+    {
+      "id": "unbeatable-epic",
+      "title": "UNBEATABLE（PC版）",
+      "category": "ゲーム",
+      "symbol": "🎮",
+      "minutes": 60,
+      "description": "音楽が禁じられた世界で、バンドをめぐる物語と2ボタンのリズムアクションに挑戦するゲーム。期間内に本編を0円で入手できます。",
+      "conditions": "Epic Games StoreのWindows版ゲーム本編が期間限定0円。2026年12月28日午前1時（日本時間）まで。無料アカウント・ダウンロードが必要。公式年齢区分16歳以上。追加コンテンツは有料で対象外。",
+      "source": "Epic Games Store",
+      "url": "https://store.epicgames.com/p/unbeatable-e0ea49?lang=ja",
+      "checked": "2026-12-27",
+      "endsAt": "2026-12-28T01:00:00+09:00",
+      "cta": "無料で入手する",
+      "kind": "claim",
+      "editorial": [
+        "商品ページで本編の表示価格が0円であることを確認し、ライブラリに追加してください。Windows PCの動作条件も確認してからダウンロードしましょう。",
+        "リズム操作は上下2つのボタンから始められます。物語を進めるモードとアーケードモードがあるため、短時間ならまず操作感を試す楽しみ方もあります。年齢区分を守ってください。"
+      ]
+    },
+    {
+      "id": "houseki-no-kuni-booklive",
+      "title": "宝石の国 1〜3巻",
+      "category": "漫画",
+      "symbol": "💎",
+      "minutes": 105,
+      "description": "宝石の身体を持つ者たちが暮らす不思議な世界。主人公フォスの役割や仲間との関係が変わっていく序盤を3巻分楽しめます。",
+      "conditions": "市川春子作・講談社の単行本1〜3巻が12月28日まで無料で読めます。4巻以降は対象外。",
+      "source": "ブックライブ",
+      "url": "https://booklive.jp/product/index/title_id/2555519/vol_no/001",
+      "checked": "2026-12-27",
+      "endsAt": "2026-12-29T00:00:00+09:00",
+      "cta": "1巻を無料で読む",
+      "volumeLinks": [
+        {
+          "number": 1,
+          "url": "https://booklive.jp/product/index/title_id/2555519/vol_no/001"
+        },
+        {
+          "number": 2,
+          "url": "https://booklive.jp/product/index/title_id/2555519/vol_no/002"
+        },
+        {
+          "number": 3,
+          "url": "https://booklive.jp/product/index/title_id/2555519/vol_no/003"
+        }
+      ],
+      "editorial": [
+        "各巻の「無料で読む」ボタンから単行本の1〜3巻を読み進められます。約105分は3巻分の目安です。",
+        "宝石の個性が造形や会話に表れる作品です。最初は登場人物それぞれの仕事と、フォスがどんな役割を求めているのかに注目すると物語に入りやすくなります。"
+      ]
+    },
+    {
+      "id": "inuyasha-cmoa",
+      "title": "犬夜叉 1〜6巻",
+      "category": "漫画",
+      "symbol": "🏹",
+      "minutes": 210,
+      "description": "現代の中学生かごめが戦国時代へ迷い込み、半妖の犬夜叉と出会う冒険漫画。単行本6冊分を一気に楽しめます。",
+      "conditions": "高橋留美子作・小学館の単行本1〜6巻が12月30日まで期間限定で無料。7巻以降は対象外。",
+      "source": "コミックシーモア",
+      "url": "https://www.cmoa.jp/title/126963/vol/1/",
+      "checked": "2026-12-27",
+      "endsAt": "2026-12-31T00:00:00+09:00",
+      "cta": "1巻を無料で読む",
+      "volumeLinks": [
+        {
+          "number": 1,
+          "url": "https://www.cmoa.jp/title/126963/vol/1/"
+        },
+        {
+          "number": 2,
+          "url": "https://www.cmoa.jp/title/126963/vol/2/"
+        },
+        {
+          "number": 3,
+          "url": "https://www.cmoa.jp/title/126963/vol/3/"
+        },
+        {
+          "number": 4,
+          "url": "https://www.cmoa.jp/title/126963/vol/4/"
+        },
+        {
+          "number": 5,
+          "url": "https://www.cmoa.jp/title/126963/vol/5/"
+        },
+        {
+          "number": 6,
+          "url": "https://www.cmoa.jp/title/126963/vol/6/"
+        }
+      ],
+      "editorial": [
+        "各巻の個別ページで「無料で読む」と0円表示を確認して読み進めてください。対象は単話ではなく単行本6巻分です。",
+        "現代と戦国時代を行き来する設定や、立場の異なる登場人物の関係に注目して読んでみましょう。約210分は6巻分の目安なので、途中で区切っても楽しめます。"
+      ]
     }
   ],
   "schedule": {
@@ -1473,7 +1588,7 @@ window.HIMA_DATA = {
     "2026-12-24": "christmas-carol",
     "2026-12-25": "puzzle-party",
     "2026-12-26": "making-eraser",
-    "2026-12-27": "hyottoko-hero",
+    "2026-12-27": "shanfro-full-season",
     "2026-12-28": "blob-opera",
     "2026-12-29": "showa-100",
     "2026-12-30": "melos",
@@ -1497,6 +1612,10 @@ window.HIMA_DATA = {
     "2026-12-26": [
       "blue-lock-booklive",
       "gantz-cmoa"
+    ],
+    "2026-12-27": [
+      "houseki-no-kuni-booklive",
+      "inuyasha-cmoa"
     ]
   }
 };
