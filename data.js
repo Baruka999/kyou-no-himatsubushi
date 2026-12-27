@@ -1,5 +1,5 @@
 window.HIMA_DATA = {
-  "checked": "2026-12-27",
+  "checked": "2026-12-28",
   "items": [
     {
       "id": "fanfare",
@@ -397,7 +397,7 @@ window.HIMA_DATA = {
       "conditions": "第1巻205ページの期間限定無料お試し版。12/31まで。続巻の無料範囲は各巻の公式表示を確認し、有料版は購入不要。",
       "source": "ebookjapan",
       "url": "https://ebookjapan.yahoo.co.jp/books/702834/A007195932/",
-      "checked": "2026-12-23",
+      "checked": "2026-12-28",
       "endsAt": "2027-01-01T00:00:00+09:00",
       "cta": "第1巻を読む",
       "editorial": [
@@ -469,7 +469,7 @@ window.HIMA_DATA = {
       "conditions": "第1巻174ページの無料お試し版。12/31まで。無料版を選択し、有料巻の購入は不要。",
       "source": "ebookjapan",
       "url": "https://ebookjapan.yahoo.co.jp/books/167374/A007196079/",
-      "checked": "2026-12-23",
+      "checked": "2026-12-28",
       "cta": "第1巻を読む",
       "editorial": [
         "4コマなので、たとえば電車を待つ5分だけ数本読んで一旦区切ることもできます。",
@@ -487,7 +487,7 @@ window.HIMA_DATA = {
       "conditions": "第1巻の期間限定無料お試し版。12/31まで。有料の続巻を購入する必要はありません。",
       "source": "ebookjapan",
       "url": "https://ebookjapan.yahoo.co.jp/books/597388/A007195971/",
-      "checked": "2026-12-23",
+      "checked": "2026-12-28",
       "cta": "第1巻を読む",
       "editorial": [
         "初めての方は結末や評判を検索せず、ネタバレなしで読み進めると物語の大きな転換を味わえます。",
@@ -675,7 +675,7 @@ window.HIMA_DATA = {
       "conditions": "Google Arts & Cultureのブラウザ体験を無料で利用。端末・通信環境により動作が異なります。",
       "source": "Google Arts & Culture",
       "url": "https://artsandculture.google.com/experiment/blob-opera/AAHWrq360NcGbw?hl=ja",
-      "checked": "2026-12-23",
+      "checked": "2026-12-28",
       "cta": "体験を始める",
       "editorial": [
         "キャラクターを上下に動かして音の高さを調整。前後の動きで母音が変化するので、まず違いを聴いてみよう。",
@@ -777,7 +777,7 @@ window.HIMA_DATA = {
       "conditions": "国立国会図書館の電子展示の閲覧は無料。来館不要。",
       "source": "国立国会図書館",
       "url": "https://www.ndl.go.jp/gallery/exhibitions/202302",
-      "checked": "2026-12-23",
+      "checked": "2026-12-28",
       "cta": "電子展示を見る",
       "editorial": [
         "まず猫の見た目が描かれている資料を一つ眺め、現代の猫とどんなところが似ているか考えてみましょう。",
@@ -828,7 +828,7 @@ window.HIMA_DATA = {
       "conditions": "JSTの公開映像。視聴無料。動画プレーヤーで広告が出る場合があります。",
       "source": "科学技術振興機構（JST）",
       "url": "https://scienceportal.jst.go.jp/sciencechannel/b250601333/",
-      "checked": "2026-12-23",
+      "checked": "2026-12-28",
       "cta": "映像を見る",
       "editorial": [
         "魚を加工する場面とお店で注文を管理する場面では、どんな工夫で鮮度や効率を保っているか注目してみましょう。",
@@ -862,7 +862,7 @@ window.HIMA_DATA = {
       "conditions": "JSTの公開映像。視聴無料。動画プレーヤーで広告が出る場合があります。",
       "source": "科学技術振興機構（JST）",
       "url": "https://scienceportal.jst.go.jp/sciencechannel/b030601132/",
-      "checked": "2026-12-23",
+      "checked": "2026-12-28",
       "cta": "映像を見る",
       "editorial": [
         "乾燥した材料の色や大きさをそろえる場面に注目。普段見えない機械の動きを眺めることができます。",
@@ -896,7 +896,7 @@ window.HIMA_DATA = {
       "conditions": "国土地理院の地図閲覧は無料。通信費は別。登録不要。写真の入手・転載は別条件。",
       "source": "国土地理院",
       "url": "https://maps.gsi.go.jp/help/intro/school/machi.html",
-      "checked": "2026-12-23",
+      "checked": "2026-12-28",
       "cta": "地図の見方を確認",
       "editorial": [
         "地理院地図で知っている場所を表示して、古い航空写真のレイヤーを選びましょう。手掛かりは川や道路です。",
@@ -1580,6 +1580,157 @@ window.HIMA_DATA = {
         "各巻の個別ページで「無料で読む」と0円表示を確認して読み進めてください。対象は単話ではなく単行本6巻分です。",
         "現代と戦国時代を行き来する設定や、立場の異なる登場人物の関係に注目して読んでみましょう。約210分は6巻分の目安なので、途中で区切っても楽しめます。"
       ]
+    },
+    {
+      "id": "quick-draw-google",
+      "title": "AIに20秒で絵を当ててもらう Quick, Draw!",
+      "category": "創作・音楽",
+      "symbol": "✏️",
+      "minutes": 4,
+      "description": "お題の絵を指やマウスで描いて、AIが何の絵か当てられるか試すゲーム。上手さよりも特徴を素早く描くのがコツです。",
+      "conditions": "Googleの無料ブラウザ体験。通信費別。描いた絵は機械学習研究用の公開データセットに追加される場合があります。個人情報は描かないでください。",
+      "source": "Google Quick, Draw!",
+      "url": "https://quickdraw.withgoogle.com/?locale=ja",
+      "checked": "2026-12-28",
+      "cta": "絵を描いてみる",
+      "editorial": [
+        "「描いてみよう」を押して、お題ごとに20秒で絵を描きましょう。完璧な絵を目指すより、輪郭や特徴を先に描くとAIの反応が変わる面白さを体験できます。",
+        "制限時間に間に合わなくても次のお題に進めます。最初に単純な線で試し、次に特徴を追加すると認識されやすさを比較できます。研究用データとして公開される可能性があるので名前や住所などは描かないようにしましょう。"
+      ]
+    },
+    {
+      "id": "senpai-uzai-anime",
+      "title": "先輩がうざい後輩の話 アニメ全12話",
+      "category": "動画",
+      "symbol": "🎬",
+      "minutes": 24,
+      "description": "新人社員の双葉と、世話焼きで少しおせっかいな先輩の武田。仕事の合間の人間関係を描いたオフィスラブコメを1話から楽しめます。",
+      "conditions": "KING AMUSEMENT CREATIVE公式YouTubeで全12話を期間限定無料配信。2027年1月25日19時59分（日本時間）まで。広告表示の場合あり、通信費別。",
+      "source": "キングレコード公式YouTube",
+      "url": "https://www.youtube.com/watch?v=u0cuslBjymg",
+      "checked": "2026-12-28",
+      "startsAt": "2026-12-25T20:00:00+09:00",
+      "endsAt": "2027-01-25T20:00:00+09:00",
+      "cta": "公式の無料配信を見る",
+      "editorial": [
+        "一挙配信の動画を最初から再生して、第1話を目安に楽しんでみましょう。約24分は1話の所要時間であり、全12話を一度に見る必要はありません。",
+        "原作の絵やテンポとの違いが気になったら、一迅プラスの「先輩がうざい後輩の話」原作無料公開もカタログから探せます。どちらも1月25日19時59分までの企画です。"
+      ]
+    },
+    {
+      "id": "senpai-uzai-original",
+      "title": "先輩がうざい後輩の話 原作5巻分（話単位）",
+      "category": "漫画",
+      "symbol": "📖",
+      "minutes": 120,
+      "fallbackOnly": true,
+      "description": "職場の先輩と後輩の日常を描く原作漫画。アニメと同じ期間に、コミックス5巻分のエピソードが無料公開されています。",
+      "conditions": "一迅プラスの公式エピソード公開。5巻分を話単位で読める企画で、電子単行本5冊の無料配布ではありません。2027年1月25日19時59分（日本時間）まで。対象話を選択し、有料話や続巻は購入不要。",
+      "source": "一迅プラス・キングレコード公式発表",
+      "url": "https://ichicomi.com/episode/2550912965923202381",
+      "checked": "2026-12-28",
+      "startsAt": "2026-12-25T20:00:00+09:00",
+      "endsAt": "2027-01-25T20:00:00+09:00",
+      "cta": "原作の第1話を読む",
+      "editorial": [
+        "第1話から公式サイトの案内に従い、無料対象の話を順番に読みましょう。漫画の短いエピソードなら少しずつ読み進められます。",
+        "アニメの全12話無料配信と連動した読み方ができます。カタログに掲載した公式アニメの冒頭を観て、原作でキャラクターの掛け合いを比べるのも楽しみ方のひとつです。"
+      ]
+    },
+    {
+      "id": "monument-valley-3-epic",
+      "title": "モニュメントバレー 3（PC版）",
+      "category": "ゲーム",
+      "symbol": "🎮",
+      "minutes": 45,
+      "description": "視点を変えると通れなかった道がつながる、美しい錯視のパズルを解く冒険ゲーム。Windows向け本編が無料配布中です。",
+      "conditions": "Epic Games StoreのWindows版ゲーム本編が期間限定0円。2026年12月29日午前1時（日本時間）まで。無料アカウント・ダウンロードが必要。公式年齢区分3歳以上。スマートフォン版は別条件。",
+      "source": "Epic Games Store",
+      "url": "https://store.epicgames.com/p/monument-valley-3-e8f642?lang=ja",
+      "checked": "2026-12-28",
+      "endsAt": "2026-12-29T01:00:00+09:00",
+      "cta": "無料で入手する",
+      "kind": "claim",
+      "editorial": [
+        "無料期間中に本編価格が0円であることを確認してライブラリに追加すれば、後から遊べます。PCの動作条件を公式ページで確認してからダウンロードしましょう。",
+        "道が途切れて見える場面でも視点や建造物を動かすと、別のつながり方が見つかります。時間を競うというより、少しずつ考えながら進めたいときの候補です。"
+      ]
+    },
+    {
+      "id": "fable-booklive",
+      "title": "ザ・ファブル 1〜3巻",
+      "category": "漫画",
+      "symbol": "📚",
+      "minutes": 115,
+      "description": "普通の暮らしを送るよう命じられたプロの殺し屋が、慣れない日常で巻き起こす騒動。単行本3巻分をまとめ読みできます。",
+      "conditions": "南勝久作・講談社の単行本1〜3巻が12月28日まで期間限定無料。4巻以降は対象外。暴力描写を含みます。",
+      "source": "ブックライブ",
+      "url": "https://booklive.jp/product/index/title_id/2555533/vol_no/001",
+      "checked": "2026-12-28",
+      "endsAt": "2026-12-29T00:00:00+09:00",
+      "cta": "1巻を無料で読む",
+      "volumeLinks": [
+        {
+          "number": 1,
+          "url": "https://booklive.jp/product/index/title_id/2555533/vol_no/001"
+        },
+        {
+          "number": 2,
+          "url": "https://booklive.jp/product/index/title_id/2555533/vol_no/002"
+        },
+        {
+          "number": 3,
+          "url": "https://booklive.jp/product/index/title_id/2555533/vol_no/003"
+        }
+      ],
+      "editorial": [
+        "各巻の公式ページで「無料で読む」を選べば、単行本の1巻から3巻まで楽しめます。約115分は3巻分の目安です。",
+        "アクションだけでなく、特殊な経歴の人物が普通の社会生活に戸惑う場面にも注目して読んでみましょう。暴力表現が苦手な方は別の候補を選んでください。"
+      ]
+    },
+    {
+      "id": "kekkaishi-cmoa",
+      "title": "結界師 1〜6巻",
+      "category": "漫画",
+      "symbol": "📚",
+      "minutes": 210,
+      "description": "結界を使う少年・良守と幼なじみの時音が、学校を舞台に妖と向き合う物語。少年漫画の単行本6巻をまとめて読めます。",
+      "conditions": "田辺イエロウ作・小学館の単行本1〜6巻が12月30日まで期間限定無料。7巻以降は対象外。",
+      "source": "コミックシーモア",
+      "url": "https://www.cmoa.jp/title/36447/vol/1/",
+      "checked": "2026-12-28",
+      "endsAt": "2026-12-31T00:00:00+09:00",
+      "cta": "1巻を無料で読む",
+      "volumeLinks": [
+        {
+          "number": 1,
+          "url": "https://www.cmoa.jp/title/36447/vol/1/"
+        },
+        {
+          "number": 2,
+          "url": "https://www.cmoa.jp/title/36447/vol/2/"
+        },
+        {
+          "number": 3,
+          "url": "https://www.cmoa.jp/title/36447/vol/3/"
+        },
+        {
+          "number": 4,
+          "url": "https://www.cmoa.jp/title/36447/vol/4/"
+        },
+        {
+          "number": 5,
+          "url": "https://www.cmoa.jp/title/36447/vol/5/"
+        },
+        {
+          "number": 6,
+          "url": "https://www.cmoa.jp/title/36447/vol/6/"
+        }
+      ],
+      "editorial": [
+        "各巻の「無料で読む」と0円表示を確認し、1巻から順に進めましょう。単話ではなく単行本の6冊分で、約210分は全対象巻を読む目安です。",
+        "結界を使う登場人物がそれぞれどんな役割を持つのか、良守と時音の関係や成長を追いながら読むと序盤の世界観を楽しめます。"
+      ]
     }
   ],
   "schedule": {
@@ -1589,7 +1740,7 @@ window.HIMA_DATA = {
     "2026-12-25": "puzzle-party",
     "2026-12-26": "making-eraser",
     "2026-12-27": "shanfro-full-season",
-    "2026-12-28": "blob-opera",
+    "2026-12-28": "quick-draw-google",
     "2026-12-29": "showa-100",
     "2026-12-30": "melos",
     "2026-12-31": "kingdom",
@@ -1616,6 +1767,10 @@ window.HIMA_DATA = {
     "2026-12-27": [
       "houseki-no-kuni-booklive",
       "inuyasha-cmoa"
+    ],
+    "2026-12-28": [
+      "fable-booklive",
+      "kekkaishi-cmoa"
     ]
   }
 };
