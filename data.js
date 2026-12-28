@@ -1,5 +1,5 @@
 window.HIMA_DATA = {
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "items": [
     {
       "id": "fanfare",
@@ -11,7 +11,7 @@ window.HIMA_DATA = {
       "conditions": "第1話を読む範囲。先の話には有料レンタル等がある場合があります。",
       "source": "少年ジャンプ＋",
       "url": "https://shonenjumpplus.com/episode/9253191258425836485",
-      "checked": "2026-12-22",
+      "checked": "2026-12-29",
       "cta": "第1話を読む"
     },
     {
@@ -96,7 +96,7 @@ window.HIMA_DATA = {
       "conditions": "第1話の公開分。続きの無料範囲は公式ページで確認。",
       "source": "少年ジャンプ＋",
       "url": "https://shonenjumpplus.com/episode/9253191258174207173",
-      "checked": "2026-12-22",
+      "checked": "2026-12-29",
       "cta": "第1話を読む"
     },
     {
@@ -505,7 +505,7 @@ window.HIMA_DATA = {
       "conditions": "少年ジャンプ＋の公開読み切り。ブラウザで無料閲覧。コメント機能はアプリ版。",
       "source": "少年ジャンプ＋",
       "url": "https://shonenjumpplus.com/episode/9253191258425837659",
-      "checked": "2026-12-23",
+      "checked": "2026-12-29",
       "cta": "読み切りを読む",
       "editorial": [
         "不思議なひょっとこ面と主人公の友情がどんな形で結びつくか、先の展開を想像しながら読んでみよう。",
@@ -522,7 +522,7 @@ window.HIMA_DATA = {
       "conditions": "少年ジャンプ＋の公開読み切り。ブラウザで無料閲覧。コメント機能はアプリ版。",
       "source": "少年ジャンプ＋",
       "url": "https://shonenjumpplus.com/episode/9253191257538010541",
-      "checked": "2026-12-23",
+      "checked": "2026-12-29",
       "cta": "読み切りを読む",
       "editorial": [
         "主人公が自分をどう見ているかと、周囲の反応の差を追うとコメディを楽しみやすくなります。",
@@ -539,7 +539,7 @@ window.HIMA_DATA = {
       "conditions": "少年ジャンプ＋の公開読み切り。ブラウザで無料閲覧。コメント機能はアプリ版。",
       "source": "少年ジャンプ＋",
       "url": "https://shonenjumpplus.com/episode/9253191257737706320",
-      "checked": "2026-12-23",
+      "checked": "2026-12-29",
       "cta": "読み切りを読む",
       "editorial": [
         "怖い話のように始まる場面と家族の会話のずれに注目。ユーモアと不気味さの組み合わせを楽しめます。",
@@ -692,7 +692,7 @@ window.HIMA_DATA = {
       "conditions": "Google Arts & Cultureのブラウザ体験を無料で利用。端末・通信環境により動作が異なります。",
       "source": "Google Arts & Culture",
       "url": "https://artsandculture.google.com/experiment/nwHg1D0riJ1ltA",
-      "checked": "2026-12-23",
+      "checked": "2026-12-29",
       "cta": "体験を始める",
       "editorial": [
         "見本の器の輪郭に近づくよう、胴のふくらみや口の広さを少しずつ整えるのがコツです。",
@@ -794,7 +794,7 @@ window.HIMA_DATA = {
       "conditions": "科博の公式VR一覧で「ポケモン化石博物館」を選択。無料。スマホ・PCで3D鑑賞可能。VRゴーグル不要。",
       "source": "国立科学博物館（かはくVR）",
       "url": "https://www.kahaku.go.jp/VR/",
-      "checked": "2026-12-23",
+      "checked": "2026-12-29",
       "cta": "公式VR一覧へ",
       "editorial": [
         "展示室に入り、床の移動ポイントを選ぶと視点を変えられます。まず気になる骨格標本の前まで進んでみましょう。",
@@ -811,7 +811,7 @@ window.HIMA_DATA = {
       "conditions": "科博の公式VR一覧の更新履歴で「きのこ展2026」を選択。公開3Dビューは無料。対応ブラウザで鑑賞。",
       "source": "国立科学博物館（かはくVR）",
       "url": "https://www.kahaku.go.jp/VR/",
-      "checked": "2026-12-23",
+      "checked": "2026-12-29",
       "cta": "公式VR案内へ",
       "editorial": [
         "展示の中を移動し、普段見かけるきのこに似たものと見慣れないものを見つけてみましょう。",
@@ -1015,7 +1015,7 @@ window.HIMA_DATA = {
       "conditions": "入館無料。原則9〜17時、年中無休の案内。臨時休館・交通費は別途確認。",
       "source": "仙台市",
       "url": "https://www.city.sendai.jp/bunkazai-kanri/kennbunnkann.html",
-      "checked": "2026-12-23",
+      "checked": "2026-12-29",
       "cta": "開館情報を確認",
       "editorial": [
         "大広間の復元模型を見ると、かつての建物の規模を思い浮かべやすくなります。",
@@ -1033,7 +1033,7 @@ window.HIMA_DATA = {
       "conditions": "入館無料。平和記念公園内。12〜2月は7:30〜18:00、12/30・31休館。交通費別。",
       "source": "広島市",
       "url": "https://www.city.hiroshima.lg.jp/tourism-culture/global-inbound/1005961/1010108.html",
-      "checked": "2026-12-23",
+      "checked": "2026-12-29",
       "cta": "開館情報を確認",
       "editorial": [
         "代表者が着席した会議の家具やサミットの記念資料を眺めて、ニュースで見た会場の雰囲気を想像してみましょう。",
@@ -1731,6 +1731,110 @@ window.HIMA_DATA = {
         "各巻の「無料で読む」と0円表示を確認し、1巻から順に進めましょう。単話ではなく単行本の6冊分で、約210分は全対象巻を読む目安です。",
         "結界を使う登場人物がそれぞれどんな役割を持つのか、良守と時音の関係や成長を追いながら読むと序盤の世界観を楽しめます。"
       ]
+    },
+    {
+      "id": "ndl-clocks-calendars",
+      "title": "昔の時計と暦を眺める",
+      "category": "オンライン鑑賞",
+      "symbol": "🕰️",
+      "minutes": 15,
+      "description": "年が変わる前に、昔の人は時刻や日付をどう捉えていたのか眺めてみませんか。国立国会図書館の堀田両平コレクションから時計や暦の資料を紹介する電子展示です。",
+      "conditions": "国立国会図書館の公開電子展示。閲覧無料、来館不要。現物展示の会期は終了済みですが、電子展示は引き続き公開されています。通信費別。",
+      "source": "国立国会図書館 NDLギャラリー",
+      "url": "https://www.ndl.go.jp/gallery/exhibitions/202509",
+      "checked": "2026-12-29",
+      "cta": "電子展示を見る",
+      "editorial": [
+        "まず暦の項目を眺めてみましょう。月の日数や新暦・旧暦の併記など、今のカレンダーと違う工夫を探すと面白いです。",
+        "次に明治期の時計関連の本や、大正時代の「時」展覧会の資料に目を通してみてください。機械の形と暮らしの習慣の両方に注目すると、なじみのある時間の見方が変わります。"
+      ]
+    },
+    {
+      "id": "alien-isolation-epic",
+      "title": "Alien: Isolation（PC版）",
+      "category": "ゲーム",
+      "symbol": "🎮",
+      "minutes": 60,
+      "description": "宇宙ステーションを舞台にしたサバイバルホラー。見知らぬ空間を慎重に探索するゲームのWindows版本編を期間内に0円で入手できます。",
+      "conditions": "Epic Games StoreでWindows版本編が2026年12月30日午前1時（日本時間）まで0円。無料アカウントとダウンロードが必要。年齢確認の対象（CERO未審査表示）、強いホラー・暴力表現あり。日本語は公式の対応言語に記載なし。追加コンテンツ・コレクション版は対象外。",
+      "source": "Epic Games Store",
+      "url": "https://store.epicgames.com/p/alien-isolation?lang=ja",
+      "checked": "2026-12-29",
+      "endsAt": "2026-12-30T01:00:00+09:00",
+      "cta": "無料で入手する",
+      "kind": "claim",
+      "editorial": [
+        "商品ページで「ゲーム本編」が0円であることを確認し、ライブラリに追加してください。別エディションのコレクション版やDLCを間違えて選ばないようにしましょう。",
+        "恐怖感の強い作品です。年齢制限・PCの動作条件・対応言語を確認し、内容が自分に合っている場合に楽しんでください。"
+      ]
+    },
+    {
+      "id": "chihayafuru-booklive",
+      "title": "ちはやふる 1〜3巻",
+      "category": "漫画",
+      "symbol": "🍁",
+      "minutes": 115,
+      "description": "競技かるたに夢中になっていく千早たちの友情と成長。年末年始に百人一首の世界に触れられる単行本3巻分です。",
+      "conditions": "末次由紀作・講談社の単行本1〜3巻が2027年1月10日まで期間限定無料。4巻以降は対象外。",
+      "source": "ブックライブ",
+      "url": "https://booklive.jp/product/index/title_id/2584899/vol_no/001",
+      "checked": "2026-12-29",
+      "endsAt": "2027-01-11T00:00:00+09:00",
+      "cta": "1巻を無料で読む",
+      "volumeLinks": [
+        {
+          "number": 1,
+          "url": "https://booklive.jp/product/index/title_id/2584899/vol_no/001"
+        },
+        {
+          "number": 2,
+          "url": "https://booklive.jp/product/index/title_id/2584899/vol_no/002"
+        },
+        {
+          "number": 3,
+          "url": "https://booklive.jp/product/index/title_id/2584899/vol_no/003"
+        }
+      ],
+      "editorial": [
+        "各巻の公式ページから「無料で読む」を選んで、単行本1〜3巻を読み進めましょう。約115分は3巻分の目安です。",
+        "百人一首の知識がなくても、登場人物がなぜかるたに惹かれるのかに注目して読むと楽しめます。お正月の行事を考えるきっかけにもなります。"
+      ]
+    },
+    {
+      "id": "fool-night-cmoa",
+      "title": "フールナイト 1〜4巻",
+      "category": "漫画",
+      "symbol": "🌱",
+      "minutes": 150,
+      "description": "植物の育ちにくくなった暗い世界で、人間を植物へ変える技術が生まれた。そこで暮らす人々の選択を描くSF漫画を単行本4冊分楽しめます。",
+      "conditions": "安田佳澄作・小学館の単行本1〜4巻が2027年1月31日まで期間限定無料。5巻以降は対象外。",
+      "source": "コミックシーモア",
+      "url": "https://www.cmoa.jp/title/218749/vol/1/",
+      "checked": "2026-12-29",
+      "endsAt": "2027-02-01T00:00:00+09:00",
+      "cta": "1巻を無料で読む",
+      "volumeLinks": [
+        {
+          "number": 1,
+          "url": "https://www.cmoa.jp/title/218749/vol/1/"
+        },
+        {
+          "number": 2,
+          "url": "https://www.cmoa.jp/title/218749/vol/2/"
+        },
+        {
+          "number": 3,
+          "url": "https://www.cmoa.jp/title/218749/vol/3/"
+        },
+        {
+          "number": 4,
+          "url": "https://www.cmoa.jp/title/218749/vol/4/"
+        }
+      ],
+      "editorial": [
+        "各巻の「無料で読む」と0円表示を確認して1巻から順に読み進めましょう。単話や試し読み数ページではなく、単行本の4巻分です。",
+        "不思議な技術の設定だけでなく、人物が生活のために何を選ぶのかにも注目してみてください。約150分は4巻分の目安です。"
+      ]
     }
   ],
   "schedule": {
@@ -1741,7 +1845,7 @@ window.HIMA_DATA = {
     "2026-12-26": "making-eraser",
     "2026-12-27": "shanfro-full-season",
     "2026-12-28": "quick-draw-google",
-    "2026-12-29": "showa-100",
+    "2026-12-29": "ndl-clocks-calendars",
     "2026-12-30": "melos",
     "2026-12-31": "kingdom",
     "2027-01-01": "garian",
@@ -1771,6 +1875,10 @@ window.HIMA_DATA = {
     "2026-12-28": [
       "fable-booklive",
       "kekkaishi-cmoa"
+    ],
+    "2026-12-29": [
+      "chihayafuru-booklive",
+      "fool-night-cmoa"
     ]
   }
 };
