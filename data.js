@@ -1,5 +1,5 @@
 window.HIMA_DATA = {
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "items": [
     {
       "id": "fanfare",
@@ -24,7 +24,7 @@ window.HIMA_DATA = {
       "conditions": "青空文庫の小説本文へ直接移動。会員登録不要。",
       "source": "青空文庫",
       "url": "https://www.aozora.gr.jp/cards/000148/files/799_14972.html",
-      "checked": "2026-12-24",
+      "checked": "2026-12-30",
       "cta": "今すぐ読む",
       "editorial": [
         "全十話の連作ですが、まず「第一夜」だけを選べば短い空き時間でも始められます。本文ページには冒頭から並んでいます。",
@@ -41,7 +41,7 @@ window.HIMA_DATA = {
       "conditions": "公式ブラウザゲーム。端末によって操作方法が異なります。",
       "source": "Google Doodles",
       "url": "https://doodles.google/doodle/doodle-champion-island-games-begin/",
-      "checked": "2026-12-24",
+      "checked": "2026-12-30",
       "cta": "ゲームを始める"
     },
     {
@@ -79,7 +79,7 @@ window.HIMA_DATA = {
       "conditions": "青空文庫で全文を無料公開。会員登録不要。",
       "source": "青空文庫",
       "url": "https://www.aozora.gr.jp/cards/000081/files/456_15050.html",
-      "checked": "2026-12-24",
+      "checked": "2026-12-30",
       "cta": "今すぐ読む",
       "editorial": [
         "章をまたいで読んでもよい長さです。途中でやめるときはブラウザのページを残して、好きな時間にまた続けてください。",
@@ -156,7 +156,7 @@ window.HIMA_DATA = {
       "conditions": "公式ブラウザゲーム。端末によって操作方法が異なります。",
       "source": "Google Doodles",
       "url": "https://doodles.google/doodle/30th-anniversary-of-pac-man/",
-      "checked": "2026-12-24",
+      "checked": "2026-12-30",
       "cta": "ゲームを始める",
       "editorial": [
         "時間が短い日は一回だけプレイするつもりで始めると、区切りをつけやすいです。公式ページを開いてイラストからゲームへ進めます。",
@@ -311,7 +311,7 @@ window.HIMA_DATA = {
       "conditions": "青空文庫の本文へ直接移動。会員登録不要。",
       "source": "青空文庫",
       "url": "https://www.aozora.gr.jp/cards/000081/files/43754_17659.html",
-      "checked": "2026-12-24",
+      "checked": "2026-12-30",
       "cta": "今すぐ読む",
       "editorial": [
         "一話で完結する短編なので、長い連載を始めるほど時間がないときにも向いています。先にあらすじを読まずに始めるのがおすすめです。",
@@ -556,7 +556,7 @@ window.HIMA_DATA = {
       "conditions": "青空文庫の全文を無料公開。会員登録不要。本文に直接移動。",
       "source": "青空文庫",
       "url": "https://www.aozora.gr.jp/cards/000035/files/1567_14913.html",
-      "checked": "2026-12-27",
+      "checked": "2026-12-30",
       "cta": "今すぐ読む",
       "editorial": [
         "物語の後半は時間との競争です。メロスの気持ちがどの場面で揺らぐかを追うと、友情以外の面にも気づけます。",
@@ -641,7 +641,7 @@ window.HIMA_DATA = {
       "conditions": "Lichessは無料・広告なし。コンピューター対局を選ぶ。機能によってアカウントが必要な場合あり。",
       "source": "Lichess",
       "url": "https://lichess.org/",
-      "checked": "2026-12-23",
+      "checked": "2026-12-30",
       "cta": "対局を始める",
       "editorial": [
         "トップのコンピューター対局を選び、初めは弱いレベルから試しましょう。時間制限は余裕のあるものがおすすめです。",
@@ -986,7 +986,7 @@ window.HIMA_DATA = {
       "conditions": "入館無料。毎週水曜（祝日の場合翌日）、12/29〜1/3は休館。販売品の購入は任意。交通費別。",
       "source": "福岡市",
       "url": "https://www.city.fukuoka.lg.jp/keizai/c-syogyo/business/hakata-dentou-kougeikan.html",
-      "checked": "2026-12-23",
+      "checked": "2026-12-30",
       "cta": "開館情報を確認",
       "editorial": [
         "博多織と博多人形など、素材が違えば表現も違います。気になる模様や質感を探してみましょう。",
@@ -1177,7 +1177,7 @@ window.HIMA_DATA = {
       "conditions": "青空文庫で森田草平訳の全文を無料公開。会員登録不要。",
       "source": "青空文庫",
       "url": "https://www.aozora.gr.jp/cards/000914/files/4328_8144.html",
-      "checked": "2026-12-24",
+      "checked": "2026-12-30",
       "cta": "今すぐ読む",
       "editorial": [
         "過去・現在・未来のクリスマスをたどる物語です。最初の幽霊が訪れる場面まで読んで、いったん休憩するのもおすすめです。",
@@ -1835,6 +1835,114 @@ window.HIMA_DATA = {
         "各巻の「無料で読む」と0円表示を確認して1巻から順に読み進めましょう。単話や試し読み数ページではなく、単行本の4巻分です。",
         "不思議な技術の設定だけでなく、人物が生活のために何を選ぶのかにも注目してみてください。約150分は4巻分の目安です。"
       ]
+    },
+    {
+      "id": "pixel-space-solar-system",
+      "title": "月が1ピクセルなら、冥王星までどれだけ遠い？",
+      "category": "学び",
+      "symbol": "🪐",
+      "minutes": 5,
+      "description": "月の直径を画面上の1ピクセルにした、横に広がる太陽系の縮尺マップ。地球や木星、冥王星の間にある広大な空間をスクロールで体感してみましょう。",
+      "conditions": "Josh Worthの公開ブラウザ作品。無料、登録不要、通信費別。PCでの動作と日本語切り替えを確認済み。スマートフォンでの操作は未確認。",
+      "source": "Josh Worth",
+      "url": "https://www.joshworth.com/dev/pixelspace/pixelspace_solarsystem.html",
+      "checked": "2026-12-30",
+      "cta": "太陽系をスクロールする",
+      "editorial": [
+        "画面右上の地球儀アイコンから日本語を選び、右方向へスクロールしてみましょう。画面上部に現れる惑星の記号をクリックすると通常モードでそれぞれの惑星付近へ移動できます。",
+        "右下の光のアイコンを押すと、縮尺に合わせた光速での自動スクロールを試せます。少し眺めて、太陽系を横切るだけでも光が時間を要することを感じてみてください。惑星間の距離は平均的な目安で、時間の遅れを再現する相対論の実験ではありません。"
+      ]
+    },
+    {
+      "id": "the-survivalists-epic",
+      "title": "The Survivalists（PC版）",
+      "category": "ゲーム",
+      "symbol": "🏝️",
+      "minutes": 60,
+      "description": "無人島で素材を集め、道具や拠点を作り、サルに作業を手伝ってもらうサバイバルゲーム。Windows版の本編が期間限定で無料配布されています。",
+      "conditions": "Epic Games StoreでWindows版本編が2026年12月31日午前1時（日本時間）まで0円。無料アカウント・ダウンロードが必要。日本語テキスト対応、レーティング7歳以上表示。追加コンテンツと上位エディションは対象外。",
+      "source": "Epic Games Store",
+      "url": "https://store.epicgames.com/p/the-survivalists-a43bfc?lang=ja",
+      "checked": "2026-12-30",
+      "endsAt": "2026-12-31T01:00:00+09:00",
+      "cta": "無料で入手する",
+      "kind": "claim",
+      "editorial": [
+        "最初は島を探索し、手元の素材から道具を作って拠点を整えるのが楽しみ方の一つです。ソロでも、仲間と協力しても遊べます。",
+        "商品ページで本編が0円であることを確認してから入手してください。PCの動作要件とレーティングも確認し、有料の追加コンテンツや上位エディションを選ばなくても本編を楽しめます。"
+      ]
+    },
+    {
+      "id": "vinland-saga-booklive",
+      "title": "ヴィンランド・サガ 1〜3巻",
+      "category": "漫画",
+      "symbol": "⛵",
+      "minutes": 120,
+      "description": "海を渡り、戦いの時代を生きる少年トルフィン。北欧のヴァイキングを題材にした歴史漫画を単行本3巻分まとめて読めます。",
+      "conditions": "幸村誠作・講談社の単行本1〜3巻の期間限定無料版。2027年1月10日まで閲覧無料。4巻以降は今回の無料紹介対象外。",
+      "source": "ブックライブ",
+      "url": "https://booklive.jp/product/index/title_id/2584862/vol_no/001",
+      "checked": "2026-12-30",
+      "endsAt": "2027-01-11T00:00:00+09:00",
+      "cta": "1巻を無料で読む",
+      "volumeLinks": [
+        {
+          "number": 1,
+          "url": "https://booklive.jp/product/index/title_id/2584862/vol_no/001"
+        },
+        {
+          "number": 2,
+          "url": "https://booklive.jp/product/index/title_id/2584862/vol_no/002"
+        },
+        {
+          "number": 3,
+          "url": "https://booklive.jp/product/index/title_id/2584862/vol_no/003"
+        }
+      ],
+      "editorial": [
+        "各巻の公式ページの「無料で読む」から1〜3巻を順に読みましょう。無料版の閲覧期限は各巻に記載されています。",
+        "トルフィンの目から見た海や戦い、周囲の人物の価値観の違いを追うと、歴史を知らなくても物語へ入りやすくなります。120分は3巻分の目安です。"
+      ]
+    },
+    {
+      "id": "aoashi-cmoa",
+      "title": "アオアシ 1〜5巻",
+      "category": "漫画",
+      "symbol": "⚽",
+      "minutes": 190,
+      "description": "愛媛の中学生・青井葦人がサッカーのユースチームに挑む成長物語。第1巻から続けて5巻分を無料で楽しめます。",
+      "conditions": "小林有吾作・小学館の単行本1〜5巻が期間限定無料。1〜3巻は2026年12月31日まで、4〜5巻は2027年1月11日まで。6巻は無料対象ではないため今回の連続まとめ読み範囲は5巻までです。",
+      "source": "コミックシーモア",
+      "url": "https://www.cmoa.jp/title/96249/vol/1/",
+      "checked": "2026-12-30",
+      "endsAt": "2027-01-01T00:00:00+09:00",
+      "cta": "1巻を無料で読む",
+      "volumeLinks": [
+        {
+          "number": 1,
+          "url": "https://www.cmoa.jp/title/96249/vol/1/"
+        },
+        {
+          "number": 2,
+          "url": "https://www.cmoa.jp/title/96249/vol/2/"
+        },
+        {
+          "number": 3,
+          "url": "https://www.cmoa.jp/title/96249/vol/3/"
+        },
+        {
+          "number": 4,
+          "url": "https://www.cmoa.jp/title/96249/vol/4/"
+        },
+        {
+          "number": 5,
+          "url": "https://www.cmoa.jp/title/96249/vol/5/"
+        }
+      ],
+      "editorial": [
+        "まず12月31日までの1〜3巻を先に読み進め、4〜5巻は年明けに回す、という読み方もできます。作品ページの各巻で0円と「無料で読む」の表示を確認してください。",
+        "サッカーの技術だけでなく、視野や仲間との連携をどう学んでいくかに注目すると面白いです。190分は5巻分の目安です。"
+      ]
     }
   ],
   "schedule": {
@@ -1879,6 +1987,10 @@ window.HIMA_DATA = {
     "2026-12-29": [
       "chihayafuru-booklive",
       "fool-night-cmoa"
+    ],
+    "2026-12-30": [
+      "vinland-saga-booklive",
+      "aoashi-cmoa"
     ]
   }
 };
