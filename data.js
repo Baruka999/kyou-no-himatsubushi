@@ -1,5 +1,5 @@
 window.HIMA_DATA = {
-  "checked": "2026-12-30",
+  "checked": "2026-12-31",
   "items": [
     {
       "id": "fanfare",
@@ -123,7 +123,7 @@ window.HIMA_DATA = {
       "conditions": "1巻（221ページ）の無料お試し版。2027年1月1日以降は読めなくなる。",
       "source": "ebookjapan",
       "url": "https://ebookjapan.yahoo.co.jp/books/132898/A007195962/",
-      "checked": "2026-12-25",
+      "checked": "2026-12-31",
       "endsAt": "2027-01-01T00:00:00+09:00",
       "cta": "第1巻を読む",
       "editorial": [
@@ -264,7 +264,7 @@ window.HIMA_DATA = {
       "conditions": "12月31日20時から1月2日23時59分までの期間限定無料配信。公式の配信案内。",
       "source": "サンライズワールド",
       "url": "https://www.sunrise-world.net/news/news.php?id=30256",
-      "checked": "2026-12-26",
+      "checked": "2026-12-31",
       "startsAt": "2026-12-31T20:00:00+09:00",
       "endsAt": "2027-01-03T00:00:00+09:00",
       "cta": "公式配信案内へ"
@@ -279,7 +279,7 @@ window.HIMA_DATA = {
       "conditions": "1月1日20時から1月3日23時59分までの期間限定無料配信。公式の配信案内。",
       "source": "サンライズワールド",
       "url": "https://www.sunrise-world.net/news/news.php?id=30256",
-      "checked": "2026-12-26",
+      "checked": "2026-12-31",
       "startsAt": "2027-01-01T20:00:00+09:00",
       "endsAt": "2027-01-04T00:00:00+09:00",
       "cta": "公式配信案内へ"
@@ -328,7 +328,7 @@ window.HIMA_DATA = {
       "conditions": "国立国会図書館の電子展示会を無料閲覧。来館・登録不要。",
       "source": "国立国会図書館",
       "url": "https://www.ndl.go.jp/gallery/exhibitions/202112",
-      "checked": "2026-12-24",
+      "checked": "2026-12-31",
       "cta": "電子展示を見る",
       "editorial": [
         "最初に出島の絵で島の形を確認してから、クリスマスと正月の章に進むと、当時の暮らしが想像しやすくなります。",
@@ -658,7 +658,7 @@ window.HIMA_DATA = {
       "conditions": "Google Arts & Cultureのブラウザ体験を無料で利用。端末・通信環境により動作が異なります。",
       "source": "Google Arts & Culture",
       "url": "https://artsandculture.google.com/experiment/art-coloring-book-%C3%89dition-de-no%C3%ABl/WwH3F8q4dyAOmg",
-      "checked": "2026-12-23",
+      "checked": "2026-12-31",
       "cta": "体験を始める",
       "editorial": [
         "好きな色を組み合わせて、自分なりのクリスマスの雰囲気を作ってみましょう。画材は必要ありません。",
@@ -709,7 +709,7 @@ window.HIMA_DATA = {
       "conditions": "Chrome Music Labのブラウザ実験。登録・購入不要。Chromeなど対応ブラウザで利用。",
       "source": "Chrome Music Lab",
       "url": "https://musiclab.chromeexperiments.com/Song-Maker/?authuser=0",
-      "checked": "2026-12-23",
+      "checked": "2026-12-31",
       "cta": "曲を作る",
       "editorial": [
         "最初は数マス分の音を置いて再生し、繰り返して楽しい並びを見つけてみましょう。",
@@ -726,7 +726,7 @@ window.HIMA_DATA = {
       "conditions": "おりがみくらぶの折り方動画は無料。手持ちの紙が必要。材料を購入する必要はありません。",
       "source": "おりがみくらぶ",
       "url": "https://www.origami-club.com/xmas/crystal-star/video.html",
-      "checked": "2026-12-23",
+      "checked": "2026-12-31",
       "cta": "折り方を見る",
       "editorial": [
         "使い終えた紙など、手元の紙を正方形にして折り始めましょう。折り筋を丁寧につけると形が整いやすいです。",
@@ -930,7 +930,7 @@ window.HIMA_DATA = {
       "conditions": "入館無料。休館日（毎週水曜・年末年始等）や10名以上の団体予約は造幣局の最新案内を確認。交通費別。",
       "source": "大阪観光局（公式）",
       "url": "https://osaka-info.jp/spot/mint-museum/",
-      "checked": "2026-12-23",
+      "checked": "2026-12-31",
       "cta": "開館情報を確認",
       "editorial": [
         "貨幣の材質、形、大きさがどのように変化したか、普段使っている硬貨と比べながら観覧すると楽しめます。",
@@ -1074,7 +1074,7 @@ window.HIMA_DATA = {
       "conditions": "公式フォームで対象条件と必要事項の入力が必要。購入不要。応募は2027/12/31まで。発送には時間がかかる。",
       "source": "ニベア花王",
       "url": "https://www.kao.co.jp/8x4/pate_cp/",
-      "checked": "2026-12-23",
+      "checked": "2026-12-31",
       "cta": "無料サンプル条件を確認",
       "editorial": [
         "応募ページで対象者や申し込み条件を読み、必要事項を提供してよいと思った場合だけ申し込みましょう。",
@@ -1943,6 +1943,108 @@ window.HIMA_DATA = {
         "まず12月31日までの1〜3巻を先に読み進め、4〜5巻は年明けに回す、という読み方もできます。作品ページの各巻で0円と「無料で読む」の表示を確認してください。",
         "サッカーの技術だけでなく、視野や仲間との連携をどう学んでいくかに注目すると面白いです。190分は5巻分の目安です。"
       ]
+    },
+    {
+      "id": "times-square-nye-2027",
+      "title": "元日の午後、ニューヨークの年越しを見る",
+      "category": "ライブ・自然",
+      "symbol": "🎊",
+      "minutes": 10,
+      "description": "ニューヨークのタイムズスクエアから2027年のカウントダウンを公式ライブで見てみませんか。日本では元日の午後2時ごろが現地の新年です。",
+      "conditions": "主催者の無料公式ライブ配信予定。日本時間2027年1月1日8:00〜14:15（現地12月31日18:00〜1月1日0:15）。英語中心、通信費別。日本からの実際の再生・登録の要否は配信開始前のため未確認。配信予定は変更される場合あり。",
+      "source": "Times Square Alliance / One Times Square",
+      "url": "https://www.timessquarenyc.org/nye/nye-live-webcast",
+      "checked": "2026-12-31",
+      "startsAt": "2027-01-01T08:00:00+09:00",
+      "endsAt": "2027-01-01T14:15:00+09:00",
+      "cta": "公式ライブを開く",
+      "editorial": [
+        "カウントダウンだけを見たいなら、日本時間の13:55ごろに主催者ページを開くのがおすすめです。番組は朝8時からですが、現地の午前0時に当たる14時ごろに年越しのボールが降ります。",
+        "主催者ページに掲載される無料配信先を選んでください。字幕付き配信の案内もあります。終わった後のアーカイブ視聴は保証されていないため、ライブをお楽しみください。"
+      ]
+    },
+    {
+      "id": "another-crabs-treasure-epic",
+      "title": "Another Crab’s Treasure（PC版）",
+      "category": "ゲーム",
+      "symbol": "🦀",
+      "minutes": 60,
+      "description": "ヤドカリになって海底を探索するソウルライクなアクションゲーム。Windows版の本編が期間限定で0円配布中です。",
+      "conditions": "Epic Games StoreでWindows版本編が2027年1月1日午前1時（日本時間）まで0円。無料アカウント・ダウンロードが必要。日本語テキスト対応、レーティング12歳以上表示。",
+      "source": "Epic Games Store",
+      "url": "https://store.epicgames.com/p/another-crabs-treasure-643c46?lang=ja",
+      "checked": "2026-12-31",
+      "endsAt": "2027-01-01T01:00:00+09:00",
+      "cta": "無料で入手する",
+      "kind": "claim",
+      "editorial": [
+        "海底に落ちているものを殻として活用しながら探索します。まずは異なる殻の使い心地を比べ、自分の遊び方に合ったものを探してみてください。",
+        "難しいアクションが苦手な場合は補助設定も用意されています。入手前に公式ページの価格0円・PCの動作要件・年齢表示を確認しましょう。"
+      ]
+    },
+    {
+      "id": "noragami-booklive",
+      "title": "ノラガミ 1〜3巻",
+      "category": "漫画",
+      "symbol": "⛩️",
+      "minutes": 120,
+      "description": "自分の社を持たない神様・夜トと、少女ひよりたちが繰り広げる現代の神話ファンタジー。単行本3巻分をまとめて無料で読めます。",
+      "conditions": "あだちとか作・講談社の単行本1〜3巻が2027年1月10日まで期間限定無料。4巻以降は今回の紹介対象外。",
+      "source": "ブックライブ",
+      "url": "https://booklive.jp/product/index/title_id/241787/vol_no/001",
+      "checked": "2026-12-31",
+      "endsAt": "2027-01-11T00:00:00+09:00",
+      "cta": "1巻を無料で読む",
+      "volumeLinks": [
+        {
+          "number": 1,
+          "url": "https://booklive.jp/product/index/title_id/241787/vol_no/001"
+        },
+        {
+          "number": 2,
+          "url": "https://booklive.jp/product/index/title_id/241787/vol_no/002"
+        },
+        {
+          "number": 3,
+          "url": "https://booklive.jp/product/index/title_id/241787/vol_no/003"
+        }
+      ],
+      "editorial": [
+        "各巻の公式ページで無料で読むを選び、1巻から順に進めましょう。120分は3巻分の読書時間の目安です。",
+        "身近な町の風景に神々の世界が入り込むところが魅力です。登場人物が人間と神をどう捉えているかに注目しながら読んでみてください。"
+      ]
+    },
+    {
+      "id": "hirayasumi-cmoa",
+      "title": "ひらやすみ 1〜3巻",
+      "category": "漫画",
+      "symbol": "🏠",
+      "minutes": 115,
+      "description": "東京の古い平屋で暮らすヒロトといとこのなつみ。忙しい日々の間にある小さな出来事を描く漫画を、年末にゆっくり読みませんか。",
+      "conditions": "真造圭伍作・小学館の単行本1〜3巻が2027年1月11日まで期間限定無料。4巻以降は今回の紹介対象外。",
+      "source": "コミックシーモア",
+      "url": "https://www.cmoa.jp/title/227891/vol/1/",
+      "checked": "2026-12-31",
+      "endsAt": "2027-01-12T00:00:00+09:00",
+      "cta": "1巻を無料で読む",
+      "volumeLinks": [
+        {
+          "number": 1,
+          "url": "https://www.cmoa.jp/title/227891/vol/1/"
+        },
+        {
+          "number": 2,
+          "url": "https://www.cmoa.jp/title/227891/vol/2/"
+        },
+        {
+          "number": 3,
+          "url": "https://www.cmoa.jp/title/227891/vol/3/"
+        }
+      ],
+      "editorial": [
+        "各巻の無料で読むと0円の表示を確認して、最初の巻から進めましょう。急いで全巻を読み切らず、一巻ずつ休憩時間に楽しむのもおすすめです。",
+        "登場人物の何気ない会話や、町の風景、食事をする時間に目を向けると、物語の穏やかな雰囲気を楽しめます。115分は3巻分の目安です。"
+      ]
     }
   ],
   "schedule": {
@@ -1991,6 +2093,10 @@ window.HIMA_DATA = {
     "2026-12-30": [
       "vinland-saga-booklive",
       "aoashi-cmoa"
+    ],
+    "2026-12-31": [
+      "noragami-booklive",
+      "hirayasumi-cmoa"
     ]
   }
 };
