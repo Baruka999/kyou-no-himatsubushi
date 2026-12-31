@@ -1,5 +1,5 @@
 window.HIMA_DATA = {
-  "checked": "2026-12-31",
+  "checked": "2027-01-01",
   "items": [
     {
       "id": "fanfare",
@@ -53,8 +53,8 @@ window.HIMA_DATA = {
       "description": "晴れた日なら、地上から離れて街を見渡してみませんか。新宿でひと息つく、無料の展望室。",
       "conditions": "入室料0円。2026年12月29〜31日と2027年1月2〜3日は両展望室休室。元日は7:30〜17:00に一般開室（6:00〜7:30は抽選当選者限定）。交通費別。開室時間・休室日は東京都財務局の最新案内をご確認ください。",
       "source": "東京都財務局",
-      "url": "https://www.yokoso.metro.tokyo.lg.jp/tenbou/",
-      "checked": "2026-12-25",
+      "url": "https://www.zaimu.metro.tokyo.lg.jp/tochousha/goannai/tenbou",
+      "checked": "2027-01-01",
       "cta": "開室時間を確認する",
       "region": "東京",
       "editorial": [
@@ -190,7 +190,7 @@ window.HIMA_DATA = {
       "conditions": "参観無料、事前申込み不要。2026年12月28日〜2027年1月4日は参観休止。通常は月曜休止（祝日は翌日）。宮内庁の参観カレンダーを確認。交通費別。",
       "source": "宮内庁",
       "url": "https://kyoto-gosho.kunaicho.go.jp/visit/",
-      "checked": "2026-12-25",
+      "checked": "2027-01-01",
       "region": "京都",
       "cta": "参観案内を見る",
       "closedDates": [
@@ -214,7 +214,7 @@ window.HIMA_DATA = {
       "conditions": "入館無料。センターの12月23日冬休み告知によると、2026年12月28日〜2027年1月5日と1月12日は休館。団体予約・体験受付・その他休館日は公式案内で確認。交通費別。",
       "source": "札幌市",
       "url": "https://www.city.sapporo.jp/s128/31912.html",
-      "checked": "2026-12-25",
+      "checked": "2027-01-01",
       "region": "北海道",
       "cta": "施設案内を見る",
       "closedDates": [
@@ -240,7 +240,7 @@ window.HIMA_DATA = {
       "conditions": "入館無料。2026年12月28日〜2027年1月4日休館、1月5日から通常開館（施設公式のお知らせ）。団体は事前連絡。交通費別。",
       "source": "名古屋市公式観光情報",
       "url": "https://www.nagoya-info.jp/spot/detail/221/",
-      "checked": "2026-12-25",
+      "checked": "2027-01-01",
       "region": "愛知",
       "cta": "施設案内を見る",
       "closedDates": [
@@ -260,14 +260,18 @@ window.HIMA_DATA = {
       "category": "動画",
       "symbol": "🤖",
       "minutes": 90,
-      "description": "年越しの夜に、往年のロボットアニメを観る予定を立ててみよう。総編集版の前後編とOVA、3作品の特別配信。",
-      "conditions": "12月31日20時から1月2日23時59分までの期間限定無料配信。公式の配信案内。",
-      "source": "サンライズワールド",
-      "url": "https://www.sunrise-world.net/news/news.php?id=30256",
-      "checked": "2026-12-31",
+      "description": "往年のロボットアニメを元日に楽しみませんか。総編集版「大地の章」「天空の章」とOVA「鉄の紋章」の3作品が公式チャンネルで期間限定無料配信中。",
+      "conditions": "2026年12月31日20時〜2027年1月2日23時59分（日本時間）の期間限定無料公開。YouTubeの広告・通信費別。90分は途中まで楽しむ時間の目安。",
+      "source": "サンライズ公式YouTube",
+      "url": "https://www.youtube.com/watch?v=y4TXWIqwNmE",
+      "checked": "2027-01-01",
       "startsAt": "2026-12-31T20:00:00+09:00",
       "endsAt": "2027-01-03T00:00:00+09:00",
-      "cta": "公式配信案内へ"
+      "cta": "公式動画を観る",
+      "editorial": [
+        "総編集版の前編・後編を順に観ると、テレビシリーズの物語を振り返れます。最後のOVAは別設定の物語なので、前の2作との世界観の違いを比べてみましょう。",
+        "3作品を一度に観る必要はありません。1月2日23時59分までの配信なので、休憩を挟みつつ分けて鑑賞するのもおすすめです。"
+      ]
     },
     {
       "id": "dagwon",
@@ -279,7 +283,7 @@ window.HIMA_DATA = {
       "conditions": "1月1日20時から1月3日23時59分までの期間限定無料配信。公式の配信案内。",
       "source": "サンライズワールド",
       "url": "https://www.sunrise-world.net/news/news.php?id=30256",
-      "checked": "2026-12-31",
+      "checked": "2027-01-01",
       "startsAt": "2027-01-01T20:00:00+09:00",
       "endsAt": "2027-01-04T00:00:00+09:00",
       "cta": "公式配信案内へ"
@@ -913,7 +917,7 @@ window.HIMA_DATA = {
       "conditions": "すばる望遠鏡公式の公開カメラ画像。無料。夜間や悪天候、機器停止時はよく見えない場合あり。",
       "source": "国立天文台 すばる望遠鏡",
       "url": "https://subarutelescope.org/jp/about/instrument/live_stream/index.html",
-      "checked": "2026-12-23",
+      "checked": "2027-01-01",
       "cta": "ライブ画像を見る",
       "editorial": [
         "現地の時刻と日本の時刻は異なるので、こちらが昼でも現地が夜の場合があります。画面の明るさも季節で変わります。",
@@ -957,9 +961,9 @@ window.HIMA_DATA = {
       "minutes": 45,
       "description": "横浜港を守る税関の歴史や仕事を知る資料展示室。横浜の歴史的建物にも注目。",
       "conditions": "入館無料。通常10〜16時。2026年12月29日〜2027年1月3日および1月7日は休館（横浜税関公式の資料展示室案内）。交通費別。",
-      "source": "横浜市公式観光情報",
-      "url": "https://www.welcome.city.yokohama.jp/spot/details.php?bbid=64",
-      "checked": "2026-12-25",
+      "source": "横浜税関",
+      "url": "https://www.customs.go.jp/yokohama/museum/tenjishitsu.htm",
+      "checked": "2027-01-01",
       "cta": "開館情報を確認",
       "editorial": [
         "まず館内の税関の役割を伝える展示を見てから、横浜港の歴史とのつながりを考えてみましょう。",
@@ -1278,7 +1282,7 @@ window.HIMA_DATA = {
       "conditions": "屋外の京都御苑はいつでも自由に入苑でき、入苑料無料。京都御所の参観とは別。屋内施設の休館日・有料施設・交通費・駐車料は別。",
       "source": "環境省",
       "url": "https://www.env.go.jp/garden/kyotogyoen/2_guide/guide.html",
-      "checked": "2026-12-25",
+      "checked": "2027-01-01",
       "region": "京都",
       "cta": "入苑と施設の案内を見る",
       "editorial": [
@@ -1954,7 +1958,7 @@ window.HIMA_DATA = {
       "conditions": "主催者の無料公式ライブ配信予定。日本時間2027年1月1日8:00〜14:15（現地12月31日18:00〜1月1日0:15）。英語中心、通信費別。日本からの実際の再生・登録の要否は配信開始前のため未確認。配信予定は変更される場合あり。",
       "source": "Times Square Alliance / One Times Square",
       "url": "https://www.timessquarenyc.org/nye/nye-live-webcast",
-      "checked": "2026-12-31",
+      "checked": "2027-01-01",
       "startsAt": "2027-01-01T08:00:00+09:00",
       "endsAt": "2027-01-01T14:15:00+09:00",
       "cta": "公式ライブを開く",
@@ -2045,6 +2049,110 @@ window.HIMA_DATA = {
         "各巻の無料で読むと0円の表示を確認して、最初の巻から進めましょう。急いで全巻を読み切らず、一巻ずつ休憩時間に楽しむのもおすすめです。",
         "登場人物の何気ない会話や、町の風景、食事をする時間に目を向けると、物語の穏やかな雰囲気を楽しめます。115分は3巻分の目安です。"
       ]
+    },
+    {
+      "id": "ndl-newyear-hikifuda",
+      "title": "明治・大正の「お正月の広告」を眺める",
+      "category": "オンライン鑑賞",
+      "symbol": "🎍",
+      "minutes": 10,
+      "description": "商店が新年の挨拶に配っていた色鮮やかな引札を、国立国会図書館のオンライン展示で見てみませんか。縁起物と昔の広告の工夫が楽しめます。",
+      "conditions": "国立国会図書館の公開電子展示。閲覧無料、登録不要。通信費別。",
+      "source": "国立国会図書館 NDLイメージバンク",
+      "url": "https://www.ndl.go.jp/imagebank/column/shogatsuhikifuda",
+      "cta": "昔のお正月広告を見る",
+      "editorial": [
+        "七福神、鶴や松、日の出など、縁起物の絵柄を見比べましょう。今の年賀状にも残っているモチーフを見つけると、時代のつながりが感じられます。",
+        "恵比寿と大黒が藻を刈る図は「儲かる」につながる言葉遊びです。昔の商店がどんな願いを広告に込めたのか、絵解きを楽しんでみましょう。"
+      ],
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "payday-3-epic",
+      "title": "PAYDAY 3（PC版・18歳以上）",
+      "category": "ゲーム",
+      "symbol": "🎮",
+      "minutes": 60,
+      "description": "1〜4人で遊ぶ協力型FPSゲームのWindows版本編が期間限定で0円配布中。",
+      "conditions": "Epic Games Storeで2027年1月8日午前1時（日本時間）まで本編0円。CERO Z（18歳以上のみ対象）。無料アカウント・PCへのダウンロード・通信環境が必要。日本語対応。追加コンテンツは対象外。",
+      "source": "Epic Games Store",
+      "url": "https://store.epicgames.com/p/payday-3?lang=ja",
+      "endsAt": "2027-01-08T01:00:00+09:00",
+      "cta": "無料本編の詳細を見る",
+      "kind": "claim",
+      "editorial": [
+        "公式商品ページで本編が0円と表示されていること、年齢制限とPCの動作要件を確かめましょう。別売の追加コンテンツは今回の無料対象ではありません。",
+        "協力プレイが特徴の作品です。ゲーム内の操作や設定を確認してから、自分のペースで遊んでみましょう。"
+      ],
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "tensura-booklive",
+      "title": "転生したらスライムだった件 1〜3巻",
+      "category": "漫画",
+      "symbol": "🫧",
+      "minutes": 120,
+      "description": "異世界でスライムに転生した主人公が、仲間と出会いながら新しい生活を築くファンタジー漫画。コミック版の最初の3巻を無料でまとめ読み。",
+      "conditions": "川上泰樹・伏瀬ほか、講談社の漫画単行本1〜3巻が2027年1月10日まで期間限定無料。小説版ではありません。4巻以降は対象外。",
+      "source": "ブックライブ",
+      "url": "https://booklive.jp/product/index/title_id/2584874/vol_no/001",
+      "endsAt": "2027-01-11T00:00:00+09:00",
+      "cta": "1巻を無料で読む",
+      "volumeLinks": [
+        {
+          "number": 1,
+          "url": "https://booklive.jp/product/index/title_id/2584874/vol_no/001"
+        },
+        {
+          "number": 2,
+          "url": "https://booklive.jp/product/index/title_id/2584874/vol_no/002"
+        },
+        {
+          "number": 3,
+          "url": "https://booklive.jp/product/index/title_id/2584874/vol_no/003"
+        }
+      ],
+      "editorial": [
+        "各巻の期間限定無料お試し版で「無料で読む」を選んで順に進めましょう。連続した3冊なので、最初の出会いから仲間が増えていく過程を追えます。",
+        "主人公が人間ではない種族とどのように関係を築いていくのかに注目してみてください。120分は3冊を読む時間の目安です。"
+      ],
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "world-trigger-cmoa",
+      "title": "ワールドトリガー 1〜4巻",
+      "category": "漫画",
+      "symbol": "🌌",
+      "minutes": 150,
+      "description": "異世界からの脅威に備える街で、謎の転校生と中学生が出会うSFアクション。単行本4巻分が期間限定でまとめて読めます。",
+      "conditions": "葦原大介・集英社の単行本1〜4巻が2027年1月15日まで期間限定0円。5巻以降は対象外。",
+      "source": "コミックシーモア",
+      "url": "https://www.cmoa.jp/title/68502/vol/1/",
+      "endsAt": "2027-01-16T00:00:00+09:00",
+      "cta": "1巻を無料で読む",
+      "volumeLinks": [
+        {
+          "number": 1,
+          "url": "https://www.cmoa.jp/title/68502/vol/1/"
+        },
+        {
+          "number": 2,
+          "url": "https://www.cmoa.jp/title/68502/vol/2/"
+        },
+        {
+          "number": 3,
+          "url": "https://www.cmoa.jp/title/68502/vol/3/"
+        },
+        {
+          "number": 4,
+          "url": "https://www.cmoa.jp/title/68502/vol/4/"
+        }
+      ],
+      "editorial": [
+        "各巻の公式ページの「無料で読む」「0円」表示を確認し、1巻から順番に読み進めてください。150分は4巻分の読書時間の目安です。",
+        "登場人物それぞれの能力や考え方、チームで協力する場面に注目すると、物語の面白さが見えてきます。"
+      ],
+      "checked": "2027-01-01"
     }
   ],
   "schedule": {
@@ -2097,6 +2205,10 @@ window.HIMA_DATA = {
     "2026-12-31": [
       "noragami-booklive",
       "hirayasumi-cmoa"
+    ],
+    "2027-01-01": [
+      "tensura-booklive",
+      "world-trigger-cmoa"
     ]
   }
 };
