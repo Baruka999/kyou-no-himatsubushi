@@ -1,5 +1,5 @@
 window.HIMA_DATA = {
-  "checked": "2027-01-01",
+  "checked": "2027-01-02",
   "items": [
     {
       "id": "fanfare",
@@ -106,10 +106,10 @@ window.HIMA_DATA = {
       "symbol": "📺",
       "minutes": 30,
       "description": "見逃していたドラマやバラエティを、今日は一本だけ観てゆっくりしよう。",
-      "conditions": "広告付き無料配信。番組ごとに配信期限あり。スマホはアプリが必要な場合あり。",
+      "conditions": "TVer公式の広告付き無料配信。月額・登録料なし。視聴前アンケートが必要。スマホ・タブレット等は無料アプリが必要。番組ごとの期限と通信費を確認。",
       "source": "TVer",
       "url": "https://tver.jp/",
-      "checked": "2026-12-22",
+      "checked": "2027-01-02",
       "cta": "番組を観る",
       "fallbackOnly": true
     },
@@ -173,7 +173,7 @@ window.HIMA_DATA = {
       "conditions": "国立文化財機構のe国宝。掲載画像と解説をブラウザで鑑賞。",
       "source": "e国宝",
       "url": "https://emuseum.nich.go.jp/detail?content_base_id=100321&content_part_id=1&langId=ja",
-      "checked": "2026-12-26",
+      "checked": "2027-01-02",
       "cta": "作品を鑑賞する",
       "editorial": [
         "画面に表示された屏風の構成だけでなく、人物の表情と雲の輪郭など、二つの細部を順番に拡大して見比べてみましょう。",
@@ -279,14 +279,18 @@ window.HIMA_DATA = {
       "category": "動画",
       "symbol": "🎬",
       "minutes": 60,
-      "description": "お正月は90年代の勇者シリーズへ。OVAの前編・後編が公式無料配信されます。",
-      "conditions": "1月1日20時から1月3日23時59分までの期間限定無料配信。公式の配信案内。",
-      "source": "サンライズワールド",
-      "url": "https://www.sunrise-world.net/news/news.php?id=30256",
-      "checked": "2027-01-01",
+      "description": "お正月は90年代の勇者シリーズへ。OVA「水晶の瞳の少年」前編・後編を公式チャンネルで無料配信中。",
+      "conditions": "2027年1月1日20時〜1月3日23時59分（日本時間）の期間限定無料公開。YouTubeの広告表示・通信費がかかる場合あり。",
+      "source": "サンライズ公式YouTube",
+      "url": "https://www.youtube.com/watch?v=bKVSsker4M8",
+      "checked": "2027-01-02",
       "startsAt": "2027-01-01T20:00:00+09:00",
       "endsAt": "2027-01-04T00:00:00+09:00",
-      "cta": "公式配信案内へ"
+      "cta": "公式動画を観る",
+      "editorial": [
+        "テレビシリーズの戦いが終わった後の物語を描いたOVAです。前編から順に観て、新しい登場人物との関係に注目しましょう。",
+        "前後編の途中で休憩を挟んでも楽しめます。1月3日23時59分の配信終了前に視聴を済ませておきましょう。"
+      ]
     },
     {
       "id": "kaosample",
@@ -298,7 +302,7 @@ window.HIMA_DATA = {
       "conditions": "両脇1回分。1人1回、日本国内への配送。応募フォームでアンケートと必要事項を入力。到着目安1〜2か月。",
       "source": "ニベア花王",
       "url": "https://www.kao.co.jp/8x4men/patesampleCP2027/",
-      "checked": "2026-12-26",
+      "checked": "2027-01-02",
       "startsAt": "2026-12-14T00:00:00+09:00",
       "endsAt": "2028-01-01T00:00:00+09:00",
       "cta": "応募条件を確認",
@@ -366,7 +370,7 @@ window.HIMA_DATA = {
       "conditions": "Google Arts & Cultureの無料ブラウザゲーム。通信環境・端末により読み込みや操作が異なります。",
       "source": "Google Arts & Culture",
       "url": "https://artsandculture.google.com/experiment/puzzle-party/EwGBPZlIzv0KRw?hl=ja",
-      "checked": "2026-12-25",
+      "checked": "2027-01-02",
       "cta": "パズルで遊ぶ",
       "editorial": [
         "一人でも友人とでも遊べます。まずは易しい難易度を選んで、輪郭の分かりやすいピースから組み立てると始めやすいです。",
@@ -577,7 +581,7 @@ window.HIMA_DATA = {
       "conditions": "青空文庫の全文を無料公開。会員登録不要。本文に直接移動。",
       "source": "青空文庫",
       "url": "https://www.aozora.gr.jp/cards/000119/files/623_18353.html",
-      "checked": "2026-12-27",
+      "checked": "2027-01-02",
       "cta": "今すぐ読む",
       "editorial": [
         "主人公がなぜ人との距離を置いたのかに注目して読むと、学生時代とは違った読み方ができるかもしれません。",
@@ -594,7 +598,7 @@ window.HIMA_DATA = {
       "conditions": "青空文庫の全文を無料公開。会員登録不要。本文に直接移動。",
       "source": "青空文庫",
       "url": "https://www.aozora.gr.jp/cards/000879/files/92_14545.html",
-      "checked": "2026-12-27",
+      "checked": "2027-01-02",
       "cta": "今すぐ読む",
       "editorial": [
         "全三節の短い構成です。極楽と地獄の風景の違いを思い浮かべながら読むと、物語の色彩が浮かんできます。",
@@ -849,7 +853,7 @@ window.HIMA_DATA = {
       "conditions": "JSTの公開映像。視聴無料。動画プレーヤーで広告が出る場合があります。",
       "source": "科学技術振興機構（JST）",
       "url": "https://scienceportal.jst.go.jp/sciencechannel/b250601334/",
-      "checked": "2026-12-26",
+      "checked": "2027-01-02",
       "cta": "映像を見る",
       "editorial": [
         "車両のパーツが少しずつ本物らしくなっていく工程を追い、印刷や塗装の細かさを見てみましょう。",
@@ -1372,7 +1376,7 @@ window.HIMA_DATA = {
       "conditions": "科学技術振興機構（JST）の公開動画。視聴無料、通信費別。動画プレーヤーで広告が出る場合があります。",
       "source": "科学技術振興機構（JST）",
       "url": "https://scienceportal.jst.go.jp/sciencechannel/b030601139/",
-      "checked": "2026-12-26",
+      "checked": "2027-01-02",
       "cta": "映像を見る",
       "editorial": [
         "消しゴムの材料を混ぜるところから、形を作る工程までを14分で眺められます。鉛筆の線を紙から取る仕組みも、製造過程と合わせて知ると面白いです。",
@@ -2153,6 +2157,107 @@ window.HIMA_DATA = {
         "登場人物それぞれの能力や考え方、チームで協力する場面に注目すると、物語の面白さが見えてきます。"
       ],
       "checked": "2027-01-01"
+    },
+    {
+      "id": "naoj-sky-map",
+      "title": "今夜の星座を「今日のほしぞら」で探す",
+      "category": "学び",
+      "symbol": "🌟",
+      "minutes": 5,
+      "description": "昼間でも今夜の星空を予習できます。国立天文台の星空計算ツールで、近くの街から見える星座や惑星を探してみませんか。",
+      "conditions": "国立天文台暦計算室の無料公開ツール。登録不要。都市を選択する方式。設定保存にはCookieが必要な場合あり。通信費別。実際の天候は反映しません。",
+      "source": "国立天文台暦計算室",
+      "url": "https://eco.mtk.nao.ac.jp/cgi-bin/koyomi/skymap.cgi",
+      "cta": "星空を調べる",
+      "editorial": [
+        "ページ上部の都市名から近い街を選び、「今夜」ボタンを押せば20時の星空に切り替わります。東・西・南・北を選び、今夜の明るい星を見つけてみましょう。",
+        "+1時や+3時で星の位置がどう動くかを見比べると、空の変化を感じられます。晴れていれば窓や安全な屋外から実際の空と照らし合わせてみてください。"
+      ],
+      "checked": "2027-01-02"
+    },
+    {
+      "id": "quadrantids-2027",
+      "title": "1月4日未明、しぶんぎ座流星群を探す",
+      "category": "ライブ・自然",
+      "symbol": "🌠",
+      "minutes": 30,
+      "description": "新年の流れ星を、自宅から見える空で探してみませんか。国立天文台は1月4日未明を見頃と予想しています。",
+      "conditions": "観察そのものは無料。東京付近では1月4日1時頃から、5時頃が見頃の予想。表示期間は東京付近の観察目安（1:00〜6:00）。地域・天候・街明かりで異なり、流星の出現は保証されません。交通費別。",
+      "source": "国立天文台",
+      "url": "https://www.nao.ac.jp/astro/sky/2027/01-topics03.html",
+      "startsAt": "2027-01-04T01:00:00+09:00",
+      "endsAt": "2027-01-04T06:00:00+09:00",
+      "cta": "観察方法を確認",
+      "fallbackOnly": true,
+      "editorial": [
+        "東京付近では5時ごろに空が明るくなる前の時間を狙います。暗い場所なら1時間15〜20個程度という国立天文台の予想ですが、数は条件で大きく変わります。",
+        "空が広く見える安全な場所で、目が暗さに慣れるまで15分からゆっくり観察を。無理な深夜外出は避け、防寒をして天気と周囲の安全を確認してください。"
+      ],
+      "checked": "2027-01-02"
+    },
+    {
+      "id": "fragile-booklive",
+      "title": "フラジャイル 1〜3巻",
+      "category": "漫画",
+      "symbol": "🔬",
+      "minutes": 120,
+      "description": "患者の診断を支える病理医の仕事を描く医療漫画。診療の舞台裏を、単行本の最初の3巻でじっくり読めます。",
+      "conditions": "草水敏原作・恵三朗作画、講談社の漫画単行本1〜3巻が2027年1月10日まで期間限定無料。4巻以降は対象外。",
+      "source": "ブックライブ",
+      "url": "https://booklive.jp/product/index/title_id/2585088/vol_no/001",
+      "endsAt": "2027-01-11T00:00:00+09:00",
+      "cta": "1巻を無料で読む",
+      "volumeLinks": [
+        {
+          "number": 1,
+          "url": "https://booklive.jp/product/index/title_id/2585088/vol_no/001"
+        },
+        {
+          "number": 2,
+          "url": "https://booklive.jp/product/index/title_id/2585088/vol_no/002"
+        },
+        {
+          "number": 3,
+          "url": "https://booklive.jp/product/index/title_id/2585088/vol_no/003"
+        }
+      ],
+      "editorial": [
+        "各巻の公式ページから「無料で読む」を選び、1巻から進めましょう。120分は3冊の読書時間の目安です。",
+        "患者の症状から診断に至る過程や、医療のさまざまな職種が協力する場面に注目すると、物語を楽しめます。漫画を医療判断の根拠にはしないでください。"
+      ],
+      "checked": "2027-01-02"
+    },
+    {
+      "id": "medalist-cmoa",
+      "title": "メダリスト 1〜3巻",
+      "category": "漫画",
+      "symbol": "⛸️",
+      "minutes": 120,
+      "description": "フィギュアスケートに夢を抱く少女いのりとコーチ司の成長を描くスポーツ漫画。冬の休日に3巻まとめて無料で読んでみよう。",
+      "conditions": "つるまいかだ作・講談社の単行本1〜3巻が2027年1月4日まで期間限定0円。4巻以降は対象外。",
+      "source": "コミックシーモア",
+      "url": "https://www.cmoa.jp/title/209783/vol/1/",
+      "endsAt": "2027-01-05T00:00:00+09:00",
+      "cta": "1巻を無料で読む",
+      "volumeLinks": [
+        {
+          "number": 1,
+          "url": "https://www.cmoa.jp/title/209783/vol/1/"
+        },
+        {
+          "number": 2,
+          "url": "https://www.cmoa.jp/title/209783/vol/2/"
+        },
+        {
+          "number": 3,
+          "url": "https://www.cmoa.jp/title/209783/vol/3/"
+        }
+      ],
+      "editorial": [
+        "各巻の無料で読むと0円の表示を確認して1巻から読んでみましょう。120分は3巻分の目安です。",
+        "選手が技術を身につける過程だけでなく、指導者との会話や気持ちの変化にも注目すると、競技のことを知らなくても楽しめます。"
+      ],
+      "checked": "2027-01-02"
     }
   ],
   "schedule": {
@@ -2209,6 +2314,10 @@ window.HIMA_DATA = {
     "2027-01-01": [
       "tensura-booklive",
       "world-trigger-cmoa"
+    ],
+    "2027-01-02": [
+      "fragile-booklive",
+      "medalist-cmoa"
     ]
   }
 };
